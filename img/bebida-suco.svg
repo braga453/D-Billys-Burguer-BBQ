@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1a2800"/>
+      <stop offset="100%" stop-color="#0a0f00"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg2)"/>
+  <!-- caixinha suco -->
+  <rect x="160" y="55" width="80" height="110" rx="6" fill="#f59e0b" opacity="0.85"/>
+  <rect x="160" y="55" width="80" height="40" rx="6" fill="#d97706" opacity="0.9"/>
+  <rect x="168" y="62" width="64" height="26" rx="4" fill="#fbbf24" opacity="0.6"/>
+  <text x="200" y="113" text-anchor="middle" font-family="Arial" font-size="9" font-weight="bold" fill="#fff">Del Valle</text>
+  <text x="200" y="125" text-anchor="middle" font-family="Arial" font-size="8" fill="#fff" opacity="0.8">SUCO</text>
+  <!-- canudinho -->
+  <rect x="222" y="30" width="6" height="70" rx="3" fill="#fbbf24" opacity="0.7"/>
+  <text x="200" y="255" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#fbbf24">Suco Del Valle</text>
+  <text x="200" y="275" text-anchor="middle" font-family="Arial" font-size="12" fill="#f59e0b">A partir de R$ 6,00</text>
+</svg>

@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="logo.png"/>
+    <link rel="apple-touch-icon" href="logo.png"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Cardápio — D'Billy's Burguer BBQ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        :root {
+            --orange: #E85D04;
+            --orange-d: #C84E00;
+            --yellow: #F59E0B;
+            --wpp: #25D366;
+            --wpp-d: #1EB254;
+            --dark: #0d0d0d;
+            --dark2: #141414;
+            --dark3: #1c1c1c;
+            --card-bg: #1a1a1a;
+            --border: rgba(255,255,255,0.07);
+            --text: #f0f0f0;
+            --text-muted: rgba(255,255,255,0.5);
+            --f-head: 'Oswald', sans-serif;
+            --f-body: 'Nunito', sans-serif;
+        }
+
+        body { font-family: var(--f-body); background: var(--dark); color: var(--text); overflow-x: hidden; min-height: 100vh; }
+        img { display: block; max-width: 100%; }
+        a { text-decoration: none; color: inherit; }
+
+        /* ── HEADER ── */
+        .header-menu { position: sticky; top: 0; z-index: 500; background: rgba(10,10,10,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+        .header-menu-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .btn-voltar-home { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: .88rem; font-weight: 700; transition: color .2s; padding: 8px 14px; border-radius: 20px; border: 1px solid var(--border); white-space: nowrap; }
+        .btn-voltar-home:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+        .marca-mini { display: flex; align-items: center; gap: 10px; font-family: var(--f-head); font-size: 1.1rem; font-weight: 700; color: var(--orange); letter-spacing: 1px; }
+        .marca-mini img { height: 38px; width: auto; object-fit: contain; }
+        .btn-carrinho-header { display: flex; align-items: center; gap: 8px; background: var(--orange); color: white; border: none; border-radius: 22px; padding: 9px 16px; font-family: var(--f-body); font-size: .85rem; font-weight: 800; cursor: pointer; transition: all .2s; box-shadow: 0 4px 16px rgba(232,93,4,0.4); white-space: nowrap; }
+        .btn-carrinho-header:hover { background: var(--orange-d); transform: translateY(-1px); }
+        .badge-count { background: white; color: var(--orange); border-radius: 50%; width: 20px; height: 20px; font-size: .72rem; font-weight: 900; display: flex; align-items: center; justify-content: center; min-width: 20px; }
+        @media (max-width: 480px) {
+            .header-menu-inner { padding: 0 12px; height: 56px; }
+            .btn-voltar-home span { display: none; }
+            .marca-mini span { display: none; }
+            .marca-mini img { height: 34px; }
+            .btn-carrinho-header span:first-of-type { display: none; }
+            .btn-carrinho-header { padding: 9px 14px; }
+        }
+
+        /* ── BANNER ── */
+        .banner-cardapio {
+            background: linear-gradient(135deg, #0a0e17 0%, #0f1c2e 50%, #1a1218 100%);
+            overflow: hidden;
+            border-bottom: 2px solid rgba(232,93,4,0.3);
+            position: relative;
+            height: 180px;
+        }
+        .banner-cardapio::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(232,93,4,0.12) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .banner-inner {
+            max-width: 1100px;
+            width: 100%;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: flex-end;
+            position: relative;
+        }
+        /* tubarão: canto esquerdo, encostado na base */
+        .banner-shark {
+            height: 190px;
+            width: auto;
+            object-fit: contain;
+            flex-shrink: 0;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            z-index: 2;
+            filter: drop-shadow(0 8px 24px rgba(0,0,0,.8)) drop-shadow(0 0 20px rgba(232,93,4,0.2));
+            animation: swim-banner 5s ease-in-out infinite;
+        }
+        @keyframes swim-banner {
+            0%,100% { transform: translateY(0); }
+            50%      { transform: translateY(-10px); }
+        }
+        /* texto: absolutamente centralizado na faixa */
+        .banner-texto {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            z-index: 3;
+            white-space: nowrap;
+        }
+        .banner-texto h1 {
+            font-family: var(--f-head);
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.9);
+        }
+        .banner-texto p {
+            color: rgba(255,255,255,.6);
+            font-size: clamp(.78rem, 1.4vw, .92rem);
+            font-weight: 600;
+            margin-top: 6px;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.7);
+        }
+        @media (max-width: 768px) {
+            .banner-cardapio { height: 150px; }
+            .banner-shark { height: 150px; left: 16px; }
+            .banner-texto { white-space: normal; width: 55%; left: 55%; }
+        }
+        @media (max-width: 480px) {
+            .banner-cardapio { height: 120px; }
+            .banner-shark { height: 120px; }
+            .banner-texto h1 { font-size: 1.1rem; }
+            .banner-texto p { font-size: .7rem; }
+        }
+
+        .sticky-tabs {
+            position: sticky;
+            top: 62px;
+            z-index: 400;
+            background: var(--dark2);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            padding: 0 24px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            justify-content: center;
+            gap: 4px;
+        }
+        .sticky-tabs::-webkit-scrollbar { display: none; }
+        .tab-cat {
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 14px 22px;
+            font-family: var(--f-body);
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all .2s;
+            white-space: nowrap;
+            margin-bottom: -1px;
+            flex-shrink: 0;
+        }
+        .tab-cat:hover { color: var(--text); }
+        .tab-cat.ativa { color: var(--orange); border-bottom-color: var(--orange); }
+
+        /* ── FILTROS DIETA / ALÉRGENOS ── */
+        .filtros-wrap {
+            position: sticky;
+            top: 110px;
+            z-index: 399;
+            background: var(--dark2);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .filtros-wrap::-webkit-scrollbar { display: none; }
+
+        /* Campo de busca */
+        .busca-wrap {
+            position: relative;
+            flex: 1;
+            max-width: 420px;
+        }
+        .busca-wrap .busca-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: .85rem;
+            pointer-events: none;
+        }
+        .busca-inp {
+            width: 100%;
+            padding: 9px 36px 9px 36px;
+            background: var(--dark3);
+            border: 1.5px solid var(--border);
+            border-radius: 22px;
+            color: var(--text);
+            font-family: var(--f-body);
+            font-size: .88rem;
+            outline: none;
+            transition: border-color .2s;
+        }
+        .busca-inp:focus { border-color: var(--orange); }
+        .busca-inp::placeholder { color: var(--text-muted); }
+        .busca-clear {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: .8rem;
+            padding: 4px;
+            display: none;
+        }
+        .busca-clear.visivel { display: block; }
+
+        /* Botão de filtros com 3 pontinhos */
+        .filtro-trigger-wrap { position: relative; flex-shrink: 0; }
+        .filtro-trigger {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 14px;
+            border-radius: 22px;
+            border: 1.5px solid var(--border);
+            background: var(--dark3);
+            color: var(--text-muted);
+            font-family: var(--f-body);
+            font-size: .82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+            white-space: nowrap;
+        }
+        .filtro-trigger:hover { border-color: rgba(255,255,255,.2); color: var(--text); }
+        .filtro-trigger.tem-filtro {
+            background: rgba(232,93,4,.13);
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+        .filtro-trigger-badge {
+            background: var(--orange);
+            color: #fff;
+            border-radius: 50%;
+            width: 17px;
+            height: 17px;
+            font-size: .6rem;
+            font-weight: 900;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .filtro-trigger-badge.visivel { display: flex; }
+
+        /* Dropdown de filtros */
+        .filtro-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: var(--dark2);
+            border: 1px solid var(--border2, rgba(255,255,255,.15));
+            border-radius: 16px;
+            padding: 16px;
+            min-width: 240px;
+            box-shadow: 0 12px 40px rgba(0,0,0,.6);
+            z-index: 600;
+            display: none;
+            animation: dropIn .18s ease;
+        }
+        .filtro-dropdown.aberto { display: block; }
+        @keyframes dropIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .filtro-dropdown-titulo {
+            font-size: .68rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .filtro-opcoes { display: flex; flex-direction: column; gap: 6px; }
+        .filtro-opcao {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--dark3);
+            cursor: pointer;
+            transition: all .18s;
+            font-size: .85rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .filtro-opcao:hover { border-color: rgba(255,255,255,.2); }
+        .filtro-opcao.ativo {
+            background: rgba(232,93,4,.12);
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+        .filtro-check {
+            width: 20px; height: 20px;
+            border-radius: 6px;
+            border: 2px solid rgba(255,255,255,.2);
+            flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            transition: all .18s;
+        }
+        .filtro-opcao.ativo .filtro-check {
+            background: var(--orange);
+            border-color: var(--orange);
+        }
+        .filtro-check::after {
+            content: '';
+            width: 5px; height: 9px;
+            border-right: 2px solid #fff;
+            border-bottom: 2px solid #fff;
+            transform: rotate(45deg) translate(-1px, -1px);
+            display: none;
+        }
+        .filtro-opcao.ativo .filtro-check::after { display: block; }
+        .filtro-dropdown-footer {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+        }
+        .filtro-limpar-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--f-body);
+            font-size: .78rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: color .2s;
+        }
+        .filtro-limpar-btn:hover { color: var(--orange); }
+
+        /* Tags nos cards */
+        .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+        .card-tag {
+            font-size: .64rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 20px;
+            background: color-mix(in srgb, var(--tag-cor) 15%, transparent);
+            color: var(--tag-cor);
+            border: 1px solid color-mix(in srgb, var(--tag-cor) 30%, transparent);
+            letter-spacing: .3px;
+        }
+
+        @media (max-width: 480px) {
+            .filtros-wrap { top: 103px; padding: 8px 12px; }
+            .busca-wrap { max-width: none; }
+        }
+
+        /* ── GRID ── */
+        .produtos-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px 100px;
+        }
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 22px;
+            justify-items: center;
+        }
+        .card-produto { width: 100%; }
+
+        /* ── CARD ── */
+        .card-produto { background: var(--card-bg); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); transition: all .28s ease; display: flex; flex-direction: column; }
+        .card-produto:hover { transform: translateY(-6px); border-color: rgba(232,93,4,0.35); box-shadow: 0 16px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(232,93,4,0.2); }
+        .card-foto-wrap { width: 100%; height: 200px; overflow: hidden; position: relative; background: #111; }
+        .card-foto-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; display: block; }
+        .card-produto:hover .card-foto-wrap img { transform: scale(1.08); }
+
+        /* hint zoom na foto */
+        .foto-zoom-hint { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); color: #fff; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .8rem; opacity: 0; transition: opacity .2s; pointer-events: none; }
+        .card-foto-wrap:hover .foto-zoom-hint { opacity: 1; }
+
+        .badge-destaque { position: absolute; top: 12px; left: 12px; background: var(--orange); color: #fff; font-size: .68rem; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: .6px; box-shadow: 0 3px 10px rgba(232,93,4,0.5); }
+        .card-info { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+        .card-nome { font-family: var(--f-head); font-size: 1.08rem; font-weight: 600; color: #ffffff; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 7px; }
+        .card-desc { font-size: .82rem; color: var(--text-muted); line-height: 1.58; flex: 1; margin-bottom: 18px; }
+        .card-rodape { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .card-preco { font-family: var(--f-head); font-size: 1.35rem; font-weight: 700; color: #fff; }
+
+        /* ── QTY ── */
+        .ctrl-qty { display: flex; align-items: center; border: 1.5px solid rgba(255,255,255,0.12); border-radius: 30px; overflow: hidden; }
+        .btn-qty { background: none; border: none; width: 36px; height: 36px; font-size: 1.2rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text); transition: background .18s; }
+        .btn-qty:hover { background: rgba(255,255,255,0.08); }
+        .btn-qty.btn-mais { background: var(--orange); color: #fff; border-radius: 0 30px 30px 0; }
+        .btn-qty.btn-mais:hover { background: #ff6b1a; }
+        .btn-qty.btn-menos { border-radius: 30px 0 0 30px; }
+        .qty-valor { min-width: 30px; text-align: center; font-size: .95rem; font-weight: 800; color: #fff; }
+        .qty-label { font-size: .78rem; color: var(--text-muted); margin-top: 4px; }
+
+        /* ── MODAL PRODUTO ── */
+        .overlay-modal { position: fixed; inset: 0; background: rgba(0,0,0,.78); z-index: 9000; backdrop-filter: blur(6px); display: none; }
+        .overlay-modal.visivel { display: block; }
+
+        /* BASE: mobile — sobe da base */
+        .modal-produto {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            max-height: 94vh;
+            background: var(--dark2);
+            border-radius: 24px 24px 0 0;
+            z-index: 9100;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(100%);
+            transition: transform .35s cubic-bezier(.4,0,.2,1);
+            overflow: hidden;
+        }
+        .modal-produto.aberto {
+            transform: translateY(0);
+        }
+
+        /* DESKTOP: centralizado no meio da tela */
+        @media (min-width: 600px) {
+            .modal-produto {
+                top: 50%;
+                left: 50%;
+                right: auto;
+                bottom: auto;
+                width: 500px;
+                max-height: 84vh;
+                border-radius: 20px;
+                transform: translate(-50%, -50%) scale(0.95);
+                opacity: 0;
+                transition: transform .3s cubic-bezier(.4,0,.2,1), opacity .25s ease;
+            }
+            .modal-produto.aberto {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-fechar { position: absolute; top: 14px; right: 14px; z-index: 10; background: rgba(0,0,0,.55); border: none; color: #fff; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: .9rem; transition: background .2s; }
+        .modal-fechar:hover { background: rgba(255,255,255,.15); }
+
+        .modal-foto-wrap { width: 100%; height: 240px; flex-shrink: 0; overflow: hidden; position: relative; background: #111; }
+        .modal-foto-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+        .modal-corpo { flex: 1; overflow-y: auto; padding: 20px 20px 8px; }
+        .modal-corpo::-webkit-scrollbar { width: 4px; }
+        .modal-corpo::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 4px; }
+
+        .modal-topo-info { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+        .modal-nome { font-family: var(--f-head); font-size: 1.4rem; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: #fff; margin-bottom: 8px; }
+        .modal-desc { font-size: .85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
+        .modal-preco-base { font-family: var(--f-head); font-size: 1.2rem; color: #fff; font-weight: 700; }
+
+        /* Seções do modal */
+        .modal-secao { margin-bottom: 4px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+        .modal-secao:last-child { border-bottom: none; }
+        .modal-secao-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 10px; }
+        .modal-secao-titulo { font-weight: 800; font-size: .95rem; color: #fff; }
+        .modal-secao-sub { font-size: .78rem; color: var(--text-muted); margin-top: 2px; }
+        .badge-obrig { display: flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+        .obrig-tag { background: #333; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: .65rem; letter-spacing: .5px; }
+        .obrig-tag.obrig-ok { background: #1a5c2a; color: #4ade80; }
+        .badge-opcional { font-size: .68rem; font-weight: 700; background: rgba(255,255,255,.07); color: var(--text-muted); padding: 3px 8px; border-radius: 4px; letter-spacing: .5px; white-space: nowrap; }
+
+        .modal-opcoes-lista { padding-bottom: 10px; }
+
+        /* Radio option */
+        .modal-opcao-radio { display: flex; align-items: center; justify-content: space-between; padding: 12px 4px; border-bottom: 1px solid rgba(255,255,255,.04); cursor: pointer; transition: background .15s; border-radius: 8px; padding: 12px 8px; }
+        .modal-opcao-radio:hover { background: rgba(255,255,255,.04); }
+        .modal-opcao-radio:last-child { border-bottom: none; }
+        .opcao-radio-info { display: flex; flex-direction: column; gap: 2px; }
+        .opcao-radio-label { font-size: .9rem; font-weight: 700; color: #fff; }
+        .opcao-radio-preco { font-size: .78rem; color: var(--text-muted); }
+        .radio-circle { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); flex-shrink: 0; transition: all .2s; position: relative; }
+        .radio-circle.selecionado { border-color: var(--orange); background: var(--orange); }
+        .radio-circle.selecionado::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 8px; height: 8px; background: #fff; border-radius: 50%; }
+
+        /* Counter option */
+        .modal-opcao-counter { display: flex; align-items: center; justify-content: space-between; padding: 12px 8px; border-bottom: 1px solid rgba(255,255,255,.04); }
+        .modal-opcao-counter:last-child { border-bottom: none; }
+        .ctrl-qty-mini { display: flex; align-items: center; gap: 2px; border: 1.5px solid rgba(255,255,255,.12); border-radius: 22px; overflow: hidden; }
+        .btn-qty-mini { background: none; border: none; width: 30px; height: 30px; font-size: 1.1rem; font-weight: 800; cursor: pointer; color: var(--text); display: flex; align-items: center; justify-content: center; transition: background .15s; }
+        .btn-qty-mini:hover { background: rgba(255,255,255,.08); }
+        .btn-qty-mini.btn-mais { background: var(--orange); color: #fff; border-radius: 0 22px 22px 0; }
+        .btn-qty-mini.btn-mais:hover { background: #ff6b1a; }
+        .btn-qty-mini.btn-menos { border-radius: 22px 0 0 22px; }
+        .qty-mini-val { min-width: 26px; text-align: center; font-size: .88rem; font-weight: 800; color: #fff; }
+
+        /* Observações */
+        .modal-obs-input { width: 100%; background: var(--dark3); border: 1.5px solid var(--border); border-radius: 10px; color: #fff; font-family: var(--f-body); font-size: .9rem; padding: 12px; resize: none; height: 80px; outline: none; transition: border-color .2s; }
+        .modal-obs-input:focus { border-color: var(--orange); }
+        .modal-obs-input::placeholder { color: var(--text-muted); }
+        .obs-counter { font-size: .72rem; color: var(--text-muted); text-align: right; margin-top: 4px; }
+
+        /* Footer modal */
+        .modal-footer { padding: 14px 20px 20px; border-top: 1px solid var(--border); background: var(--dark2); flex-shrink: 0; }
+        .modal-footer-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-family: var(--f-head); font-size: 1.1rem; color: #fff; }
+        .btn-modal-add { width: 100%; background: var(--orange); color: #fff; border: none; padding: 14px; border-radius: 12px; font-family: var(--f-body); font-size: 1rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px; transition: all .25s; box-shadow: 0 4px 18px rgba(232,93,4,.4); }
+        .btn-modal-add:hover { background: var(--orange-d); transform: translateY(-2px); }
+
+        /* ── TOAST ── */
+        .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px); background: #222; color: #fff; padding: 12px 24px; border-radius: 30px; font-weight: 700; font-size: .9rem; z-index: 9999; border: 1px solid rgba(255,255,255,.1); opacity: 0; transition: all .3s; pointer-events: none; white-space: nowrap; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+        .toast.visivel { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* ── DRAWER CARRINHO ── */
+        .overlay-carrinho { position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 8000; backdrop-filter: blur(4px); display: none; }
+        .overlay-carrinho.visivel { display: block; }
+        .drawer-carrinho { position: fixed; top: 0; right: 0; width: 100%; max-width: 440px; height: 100%; background: var(--dark2); border-left: 1px solid var(--border); z-index: 8100; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .35s cubic-bezier(.4,0,.2,1); box-shadow: -8px 0 40px rgba(0,0,0,.5); }
+        .drawer-carrinho.aberto { transform: translateX(0) !important; }
+        .drawer-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; background: var(--dark3); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+        .drawer-header h3 { font-family: var(--f-head); font-size: 1.05rem; font-weight: 600; letter-spacing: 1px; color: #fff; display: flex; align-items: center; gap: 9px; }
+        .drawer-header button { background: rgba(255,255,255,.08); border: 1px solid var(--border); color: var(--text-muted); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: .9rem; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+        .drawer-header button:hover { background: rgba(255,255,255,.15); color: #fff; }
+        .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; color: var(--text); }
+        .drawer-footer { padding: 16px 20px; border-top: 1px solid var(--border); background: var(--dark2); flex-shrink: 0; }
+
+        .carrinho-vazio { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 70px 20px; text-align: center; color: var(--text-muted); }
+        .vazio-icon { font-size: 3.5rem; margin-bottom: 14px; opacity: .3; }
+        .carrinho-vazio p { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; color: var(--text); }
+        .carrinho-vazio span { font-size: .85rem; }
+
+        .item-pedido { display: flex; align-items: flex-start; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+        .item-pedido img { width: 68px; height: 68px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
+        .item-pedido-info { flex: 1; min-width: 0; }
+        .item-pedido-nome { font-weight: 800; font-size: .9rem; color: #fff; margin-bottom: 4px; }
+        .item-personalizacoes { font-size: .72rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 4px; }
+        .item-pedido-unit { font-size: .78rem; color: var(--text-muted); }
+        .item-pedido-acoes { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; flex-shrink: 0; }
+        .item-pedido-total { font-family: var(--f-head); font-size: 1.05rem; font-weight: 700; color: #fff; }
+        .btn-remover-item { background: none; border: none; color: #e74c3c; font-size: .75rem; cursor: pointer; padding: 2px 7px; border-radius: 5px; transition: background .2s; white-space: nowrap; }
+        .btn-remover-item:hover { background: rgba(231,76,60,.15); }
+
+        .linha-subtotal { display: flex; justify-content: space-between; font-family: var(--f-head); font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 14px; }
+        .btn-finalizar { width: 100%; background: var(--orange); color: #fff; border: none; padding: 14px; border-radius: 12px; font-family: var(--f-body); font-size: 1rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px; transition: all .25s; box-shadow: 0 4px 18px rgba(232,93,4,.4); }
+        .btn-finalizar:hover { background: var(--orange-d); transform: translateY(-2px); }
+        .btn-wpp-final { background: var(--wpp) !important; box-shadow: 0 4px 18px rgba(37,211,102,.4) !important; }
+        .btn-wpp-final:hover { background: var(--wpp-d) !important; }
+
+        /* ── DRAWER FINALIZAÇÃO ── */
+        .drawer-finalizacao { z-index: 8200; }
+        .form-bloco { background: var(--dark3); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+        .form-bloco h4 { font-family: var(--f-head); font-size: .9rem; font-weight: 600; letter-spacing: .5px; color: #fff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .opcoes-entrega { display: flex; gap: 10px; flex-wrap: wrap; }
+        .opcao-label { flex: 1; min-width: 80px; cursor: pointer; }
+        .opcao-label input { display: none; }
+        .opcao-box { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px; background: var(--dark); border: 2px solid var(--border); border-radius: 10px; text-align: center; transition: all .2s; }
+        .opcao-box i { font-size: 1.3rem; color: var(--text-muted); }
+        .opcao-box span { font-weight: 700; font-size: .85rem; color: #fff; }
+        .opcao-box small { font-size: .72rem; color: var(--text-muted); }
+        .opcao-label input:checked + .opcao-box { border-color: var(--orange); background: rgba(232,93,4,.08); }
+        .opcao-label input:checked + .opcao-box i { color: var(--orange); }
+        .input-field { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-family: var(--f-body); font-size: .95rem; color: #fff; background: var(--dark); outline: none; transition: border-color .2s; }
+        .input-field:focus { border-color: var(--orange); }
+        .input-field::placeholder { color: var(--text-muted); }
+        .input-textarea { height: 80px; resize: none; }
+        .resumo-box { background: #0a0a0a; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 4px; }
+        .resumo-box h5 { font-family: var(--f-head); font-size: .85rem; letter-spacing: 1px; opacity: .5; text-transform: uppercase; margin-bottom: 10px; }
+        .resumo-linha { display: flex; justify-content: space-between; font-size: .87rem; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.05); color: var(--text-muted); }
+        .resumo-pers { font-size: .75rem; color: rgba(255,255,255,.3); padding: 2px 0 6px; border-bottom: 1px solid rgba(255,255,255,.05); }
+        .resumo-total { display: flex; justify-content: space-between; font-family: var(--f-head); font-size: 1.15rem; font-weight: 700; color: #fff; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.12); }
+
+        /* ── FLOAT WPP ── */
+        .whatsapp-float { position: fixed; bottom: 28px; right: 28px; width: 54px; height: 54px; background: var(--wpp); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white; box-shadow: 0 6px 24px rgba(37,211,102,.45); z-index: 900; transition: all .2s; text-decoration: none; }
+        .whatsapp-float:hover { background: var(--wpp-d); transform: scale(1.08); }
+
+
+        /* ── RESPONSIVO ── */
+        @media (max-width: 900px) {
+            .produtos-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        }
+        @media (max-width: 768px) {
+            .produtos-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .card-foto-wrap { height: 160px; }
+            .drawer-carrinho { max-width: 100%; }
+            .produtos-wrapper { padding: 24px 16px 100px; }
+            .sticky-tabs { padding: 0 8px; justify-content: flex-start; }
+            .tab-cat { padding: 14px 16px; font-size: .88rem; }
+        }
+        @media (max-width: 480px) {
+            .produtos-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
+            .card-foto-wrap { height: 200px; }
+            .card-info { padding: 14px; }
+            .card-nome { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header-menu">
+        <div class="header-menu-inner">
+            <a href="index.html" class="btn-voltar-home"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+            <a href="index.html" class="marca-mini">
+                <img src="logo.png" alt="Logo D'Billy's">
+                <span>D'BILLY'S</span>
+            </a>
+            <button class="btn-carrinho-header" id="btnCarrinho" onclick="abrirCarrinho()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Carrinho</span>
+                <span class="badge-count" id="badgeCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <div class="banner-cardapio">
+        <div class="banner-inner">
+            <img src="tubarao-burguer.png" alt="Tubarão D'Billy's" class="banner-shark">
+            <div class="banner-texto">
+                <h1>🍔 Escolha sua presa 🍔</h1>
+                <p>Hambúrgueres defumados na lenha · Combos completos · Bebidas geladas</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABAS -->
+    <div class="sticky-tabs">
+        <button class="tab-cat ativa" onclick="mudarCategoria('burguerDefumado', this)">🔥 Burguer Defumado</button>
+        <button class="tab-cat" onclick="mudarCategoria('burguerSmash', this)">💥 Burguer Smash</button>
+        <button class="tab-cat" onclick="mudarCategoria('burguerFrango', this)">🍗 Burguer de Frango</button>
+        <button class="tab-cat" onclick="mudarCategoria('burguerVegetariano', this)">🥗 Burguer Vegetariano</button>
+        <button class="tab-cat" onclick="mudarCategoria('porcoes', this)">🍟 Porções</button>
+        <button class="tab-cat" onclick="mudarCategoria('bebidas', this)">🥤 Bebidas</button>
+    </div>
+
+    <!-- FILTROS: BUSCA + DROPDOWN -->
+    <div class="filtros-wrap">
+        <div class="busca-wrap">
+            <i class="fa-solid fa-magnifying-glass busca-icon"></i>
+            <input class="busca-inp" id="buscaInp" type="search" placeholder="Buscar no cardápio..." oninput="onBusca(this)">
+            <button class="busca-clear" id="buscaClear" onclick="limparBusca()" title="Limpar">✕</button>
+        </div>
+        <div class="filtro-trigger-wrap">
+            <button class="filtro-trigger" id="filtroTrigger" onclick="toggleDropdown()">
+                <i class="fa-solid fa-sliders"></i>
+                Filtrar
+                <span class="filtro-trigger-badge" id="filtroTriggerBadge"></span>
+            </button>
+            <div class="filtro-dropdown" id="filtroDropdown">
+                <p class="filtro-dropdown-titulo">Restrições alimentares</p>
+                <div class="filtro-opcoes">
+                    <div class="filtro-opcao" id="fopc-vegetariano" onclick="toggleFiltro('vegetariano', this)">
+                        <span>🌿 Vegetariano</span>
+                        <span class="filtro-check"></span>
+                    </div>
+                    <div class="filtro-opcao" id="fopc-semGluten" onclick="toggleFiltro('semGluten', this)">
+                        <span>🌾 Sem Glúten</span>
+                        <span class="filtro-check"></span>
+                    </div>
+                    <div class="filtro-opcao" id="fopc-semLactose" onclick="toggleFiltro('semLactose', this)">
+                        <span>🥛 Sem Lactose</span>
+                        <span class="filtro-check"></span>
+                    </div>
+                    <div class="filtro-opcao" id="fopc-semBacon" onclick="toggleFiltro('semBacon', this)">
+                        <span>🚫 Sem Bacon</span>
+                        <span class="filtro-check"></span>
+                    </div>
+                    <div class="filtro-opcao" id="fopc-picante" onclick="toggleFiltro('picante', this)">
+                        <span>🌶️ Picante</span>
+                        <span class="filtro-check"></span>
+                    </div>
+                </div>
+                <div class="filtro-dropdown-footer">
+                    <button class="filtro-limpar-btn" onclick="limparFiltros()">✕ Limpar filtros</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRID -->
+    <main class="produtos-wrapper">
+        <div class="produtos-grid" id="produtosGrid"></div>
+    </main>
+
+    <!-- MODAL PRODUTO -->
+    <div class="overlay-modal" id="overlayModal" onclick="fecharModal()"></div>
+    <div class="modal-produto" id="modalProduto"></div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- DRAWER CARRINHO -->
+    <div class="overlay-carrinho" id="overlayCarrinho" onclick="fecharCarrinho()"></div>
+    <aside class="drawer-carrinho" id="drawerCarrinho">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-cart-shopping"></i> Seu Pedido</h3>
+            <button onclick="fecharCarrinho()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body" id="drawerBody">
+            <div class="carrinho-vazio">
+                <div class="vazio-icon">🛒</div>
+                <p>Carrinho vazio</p>
+                <span>Adicione itens para continuar</span>
+            </div>
+        </div>
+        <div class="drawer-footer" id="drawerFooter" style="display:none">
+            <div class="linha-subtotal">
+                <span>Subtotal</span>
+                <strong id="valorSubtotal">R$ 0,00</strong>
+            </div>
+            <button class="btn-finalizar" onclick="abrirFinalizacao()">
+                Finalizar Pedido <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- DRAWER FINALIZAÇÃO -->
+    <div class="overlay-carrinho" id="overlayFinal" onclick="fecharFinalizacao()" style="display:none"></div>
+    <aside class="drawer-carrinho drawer-finalizacao" id="drawerFinal" style="display:none; transform:translateX(100%)">
+        <div class="drawer-header">
+            <button onclick="voltarCarrinho()"><i class="fa-solid fa-arrow-left"></i></button>
+            <h3>Finalizar Pedido</h3>
+            <button onclick="fecharFinalizacao()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body">
+            <div class="form-bloco">
+                <h4><i class="fa-solid fa-motorcycle"></i> Forma de Entrega</h4>
+                <div class="opcoes-entrega">
+                    <label class="opcao-label">
+                        <input type="radio" name="entrega" value="delivery" checked onchange="toggleEndereco(this)">
+                        <div class="opcao-box"><i class="fa-solid fa-motorcycle"></i><span>Delivery</span><small>~25 min</small></div>
+                    </label>
+                    <label class="opcao-label">
+                        <input type="radio" name="entrega" value="retirada" onchange="toggleEndereco(this)">
+                        <div class="opcao-box"><i class="fa-solid fa-store"></i><span>Retirada</span><small>~15 min</small></div>
+                    </label>
+                </div>
+            </div>
+            <div class="form-bloco" id="blocoEndereco">
+                <h4><i class="fa-solid fa-location-dot"></i> Endereço</h4>
+                <input type="text" id="inputEndereco" class="input-field" placeholder="Rua, número, bairro...">
+                <input type="text" id="inputComplemento" class="input-field" placeholder="Complemento (opcional)" style="margin-top:10px">
+            </div>
+            <div class="form-bloco">
+                <h4><i class="fa-solid fa-credit-card"></i> Pagamento</h4>
+                <div class="opcoes-entrega">
+                    <label class="opcao-label">
+                        <input type="radio" name="pagamento" value="pix" checked onchange="toggleTroco(this)">
+                        <div class="opcao-box"><i class="fa-brands fa-pix"></i><span>Pix</span><small>Rápido</small></div>
+                    </label>
+                    <label class="opcao-label">
+                        <input type="radio" name="pagamento" value="dinheiro" onchange="toggleTroco(this)">
+                        <div class="opcao-box"><i class="fa-solid fa-money-bill-wave"></i><span>Dinheiro</span><small>Na entrega</small></div>
+                    </label>
+                    <label class="opcao-label">
+                        <input type="radio" name="pagamento" value="cartao" onchange="toggleTroco(this)">
+                        <div class="opcao-box"><i class="fa-solid fa-credit-card"></i><span>Cartão</span><small>Na entrega</small></div>
+                    </label>
+                </div>
+            </div>
+            <div class="form-bloco" id="blocoTroco" style="display:none">
+                <h4><i class="fa-solid fa-coins"></i> Troco para quanto?</h4>
+                <input type="text" id="inputTroco" class="input-field" placeholder="Ex: R$ 50,00">
+            </div>
+            <div class="form-bloco">
+                <h4><i class="fa-solid fa-user"></i> Seus Dados</h4>
+                <input type="text" id="inputNome" class="input-field" placeholder="Como você se chama?">
+                <input type="tel" id="inputTelefone" class="input-field" placeholder="WhatsApp (para acompanhar o pedido)" style="margin-top:10px">
+            </div>
+            <div class="form-bloco">
+                <h4><i class="fa-solid fa-comment-dots"></i> Observações Gerais</h4>
+                <textarea id="inputObs" class="input-field input-textarea" placeholder="Alguma observação geral do pedido..."></textarea>
+            </div>
+            <div class="resumo-box" id="resumoBox"></div>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn-finalizar btn-wpp-final" onclick="enviarWhatsApp()">
+                <i class="fa-brands fa-whatsapp"></i> Enviar pelo WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- FLOAT WPP -->
+    <a href="https://wa.me/5547999999999" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="cardapio.js"></script>
+</body>
+</html>

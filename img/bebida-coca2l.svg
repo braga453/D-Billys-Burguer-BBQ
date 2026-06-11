@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <radialGradient id="bg4" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1a0505"/>
+      <stop offset="100%" stop-color="#0a0202"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg4)"/>
+  <!-- garrafa 2L -->
+  <rect x="172" y="45" width="56" height="140" rx="16" fill="#cc0000" opacity="0.9"/>
+  <rect x="180" y="35" width="40" height="18" rx="8" fill="#aa0000"/>
+  <rect x="187" y="28" width="26" height="12" rx="5" fill="#880000"/>
+  <rect x="178" y="80" width="44" height="70" rx="4" fill="#ff4444" opacity="0.12"/>
+  <text x="200" y="125" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#fff" font-style="italic">Coca-Cola</text>
+  <text x="200" y="140" text-anchor="middle" font-family="Arial" font-size="10" fill="#fff" opacity="0.8">2 Litros</text>
+  <text x="200" y="255" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#ff6666">Coca-Cola 2L</text>
+  <text x="200" y="275" text-anchor="middle" font-family="Arial" font-size="12" fill="#cc0000">R$ 15,00</text>
+</svg>

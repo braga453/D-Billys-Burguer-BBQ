@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="logo.png"/>
+<link rel="apple-touch-icon" href="logo.png"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Admin — D'Billy's Burguer BBQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --orange:#E85D04;--orange-d:#C84E00;--wpp:#25D366;--wpp-d:#1EB254;
+  --dark:#09090b;--dark2:#111113;--dark3:#18181b;--dark4:#27272a;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --text:#f4f4f5;--muted:rgba(255,255,255,0.45);
+  --green:#22c55e;--red:#ef4444;--blue:#3b82f6;--yellow:#f59e0b;--purple:#a855f7;
+  --f-head:'Oswald',sans-serif;--f-body:'Nunito',sans-serif;
+}
+html,body{height:100%;margin:0;padding:0;}
+body{font-family:var(--f-body);background:var(--dark);color:var(--text);}
+button{cursor:pointer;font-family:var(--f-body);}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+
+/* ══════════════════ LOGIN ══════════════════ */
+#loginPage{
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;padding:20px;
+  background:radial-gradient(ellipse at 60% 40%, rgba(232,93,4,.08) 0%, transparent 60%), var(--dark);
+}
+.login-box{
+  background:var(--dark2);border:1px solid var(--border2);
+  border-radius:24px;padding:40px 32px;width:100%;max-width:380px;
+  box-shadow:0 24px 80px rgba(0,0,0,.5);
+}
+.login-brand{display:flex;flex-direction:column;align-items:center;margin-bottom:28px;gap:10px;}
+.login-brand img{width:80px;height:80px;object-fit:contain;}
+.login-brand-title{font-family:var(--f-head);font-size:1.5rem;color:var(--orange);letter-spacing:2px;}
+.login-brand-sub{font-size:.78rem;color:var(--muted);text-align:center;}
+.login-field{margin-bottom:12px;}
+.login-field label{display:block;font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;}
+.login-inp{
+  width:100%;background:var(--dark3);border:1.5px solid var(--border);
+  border-radius:10px;padding:12px 14px;color:var(--text);
+  font-family:var(--f-body);font-size:1rem;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.login-inp:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,93,4,.12);}
+.login-inp::placeholder{color:var(--muted);}
+.btn-login{
+  width:100%;background:var(--orange);color:#fff;border:none;
+  border-radius:10px;padding:14px;font-size:.98rem;font-weight:800;
+  margin-top:8px;transition:all .2s;box-shadow:0 4px 16px rgba(232,93,4,.35);
+  display:flex;align-items:center;justify-content:center;gap:9px;
+}
+.btn-login:hover{background:var(--orange-d);}
+.btn-login:active{transform:scale(.98);}
+.login-err{
+  background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);
+  color:#fca5a5;border-radius:8px;padding:10px 14px;
+  font-size:.82rem;font-weight:700;margin-top:10px;display:none;
+  text-align:center;
+}
+.login-hint{font-size:.74rem;color:var(--muted);text-align:center;margin-top:14px;}
+.login-hint span{color:var(--orange);font-weight:700;}
+
+/* ══════════════════ DASHBOARD ══════════════════ */
+#dashPage{display:none;height:100vh;overflow:hidden;flex-direction:row;}
+#dashPage.show{display:flex;}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;height:100vh;background:var(--dark2);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;flex-shrink:0;
+  transition:transform .3s;z-index:100;
+}
+.sb-logo{
+  padding:20px 18px 16px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+}
+.sb-logo img{height:40px;object-fit:contain;}
+.sb-logo-text{font-family:var(--f-head);font-size:.88rem;color:var(--orange);letter-spacing:1px;}
+.sb-logo-sub{font-size:.62rem;color:var(--muted);letter-spacing:.5px;}
+.sb-nav{flex:1;padding:14px 10px;display:flex;flex-direction:column;gap:3px;overflow-y:auto;}
+.nav-btn{
+  display:flex;align-items:center;gap:10px;padding:10px 13px;
+  border-radius:9px;font-size:.86rem;font-weight:700;color:var(--muted);
+  border:none;background:none;width:100%;text-align:left;transition:all .2s;
+}
+.nav-btn:hover{background:rgba(255,255,255,.05);color:var(--text);}
+.nav-btn.active{background:rgba(232,93,4,.13);color:var(--orange);}
+.nav-btn i{width:16px;text-align:center;font-size:.9rem;flex-shrink:0;}
+.nav-badge{
+  margin-left:auto;background:var(--orange);color:#fff;
+  border-radius:20px;padding:2px 8px;font-size:.64rem;font-weight:900;min-width:20px;text-align:center;
+}
+.nav-sep{height:1px;background:var(--border);margin:7px 12px;}
+.sb-bottom{padding:14px 10px;border-top:1px solid var(--border);}
+.store-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 13px;background:var(--dark3);border-radius:9px;margin-bottom:7px;
+}
+.store-lbl{font-size:.78rem;font-weight:700;}
+.store-lbl.open{color:var(--green);}
+.store-lbl.closed{color:var(--red);}
+.toggle{position:relative;width:42px;height:24px;flex-shrink:0;}
+.toggle input{display:none;}
+.tslider{position:absolute;inset:0;background:#333;border-radius:30px;cursor:pointer;transition:.3s;}
+.tslider::before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.3s;}
+.toggle input:checked+.tslider{background:var(--green);}
+.toggle input:checked+.tslider::before{transform:translateX(18px);}
+
+/* MAIN */
+.main-area{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+.topbar{
+  padding:0 22px;height:58px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--dark2);flex-shrink:0;gap:12px;
+}
+.topbar-left{display:flex;align-items:center;gap:12px;}
+.btn-hamburguer{display:none;background:none;border:none;color:var(--text);font-size:1.2rem;padding:4px;}
+.page-title{font-family:var(--f-head);font-size:1.1rem;color:#fff;letter-spacing:1px;}
+.topbar-right{display:flex;align-items:center;gap:8px;}
+.btn-sm{
+  display:flex;align-items:center;gap:6px;padding:7px 14px;
+  border-radius:8px;font-size:.78rem;font-weight:700;
+  border:1px solid var(--border);background:var(--dark3);color:var(--muted);
+  transition:all .2s;
+}
+.btn-sm:hover{color:var(--text);border-color:var(--border2);}
+.btn-sm.orange{background:var(--orange);color:#fff;border-color:var(--orange);}
+.btn-sm.orange:hover{background:var(--orange-d);}
+.btn-sm.red{background:rgba(239,68,68,.1);color:#fca5a5;border-color:rgba(239,68,68,.2);}
+.btn-sm.red:hover{background:rgba(239,68,68,.2);}
+
+.content{flex:1;overflow-y:auto;padding:22px;}
+.content::-webkit-scrollbar{width:5px;}
+.content::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:3px;}
+
+/* PANELS */
+.panel{display:none;}
+.panel.active{display:block;}
+
+/* ══════════════ ESTATÍSTICAS ══════════════ */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+@media(max-width:1100px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+.stat-card{background:var(--dark2);border:1px solid var(--border);border-radius:14px;padding:18px;}
+.stat-lbl{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;}
+.stat-val{font-family:var(--f-head);font-size:2rem;font-weight:700;color:#fff;line-height:1;margin-bottom:4px;}
+.stat-sub{font-size:.74rem;color:var(--muted);}
+.stat-card.c-orange{border-color:rgba(232,93,4,.3);}.stat-card.c-orange .stat-val{color:var(--orange);}
+.stat-card.c-green{border-color:rgba(34,197,94,.2);}.stat-card.c-green .stat-val{color:var(--green);}
+.stat-card.c-purple{border-color:rgba(168,85,247,.2);}.stat-card.c-purple .stat-val{color:var(--purple);}
+
+/* ══════════════ SECTION TITLE ══════════════ */
+.sec-title{
+  font-family:var(--f-head);font-size:.82rem;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.sec-title-count{color:var(--orange);}
+
+/* ══════════════ PEDIDOS ══════════════ */
+.orders-list{display:flex;flex-direction:column;gap:12px;}
+.order-card{
+  background:var(--dark2);border:1px solid var(--border);
+  border-radius:14px;padding:18px;transition:border-color .2s;
+}
+.order-card:hover{border-color:var(--border2);}
+.order-card.is-new{border-color:rgba(232,93,4,.5);box-shadow:0 0 24px rgba(232,93,4,.1);}
+.order-card.is-cancelled{opacity:.6;border-color:rgba(239,68,68,.2);}
+.order-card.is-done{opacity:.75;border-color:rgba(34,197,94,.15);}
+.act-reopen{background:rgba(251,191,36,.1);color:#fbbf24;border:1px solid rgba(251,191,36,.2);}.act-reopen:hover{background:rgba(251,191,36,.2);}
+.act-delete{background:rgba(239,68,68,.08);color:#fca5a5;border:1px solid rgba(239,68,68,.15);}.act-delete:hover{background:rgba(239,68,68,.18);}
+.order-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap;}
+.order-head-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.order-id{font-family:var(--f-head);font-size:1.1rem;font-weight:700;color:#fff;}
+.order-nome{font-size:.82rem;color:var(--muted);font-weight:700;}
+.order-hora{font-size:.74rem;color:var(--muted);}
+.badge{padding:3px 10px;border-radius:20px;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;}
+.b-enviado{background:rgba(59,130,246,.15);color:#60a5fa;}
+.b-confirmado{background:rgba(245,158,11,.15);color:#fbbf24;}
+.b-preparando{background:rgba(232,93,4,.15);color:var(--orange);}
+.b-pronto{background:rgba(34,197,94,.15);color:#4ade80;}
+.b-entrega{background:rgba(168,85,247,.15);color:#c084fc;}
+.b-entregue{background:rgba(34,197,94,.08);color:#16a34a;}
+.b-cancelado{background:rgba(239,68,68,.12);color:#fca5a5;}
+.order-total-tag{
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  padding:4px 12px;border-radius:8px;font-family:var(--f-head);
+  font-size:.95rem;color:#fff;font-weight:700;white-space:nowrap;
+}
+.order-body{margin-bottom:12px;}
+.order-items-txt{font-size:.8rem;color:var(--muted);line-height:1.55;margin-bottom:6px;}
+.order-detail-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:.75rem;color:var(--muted);}
+.order-detail-row span{display:flex;align-items:center;gap:4px;}
+.order-detail-row i{color:var(--orange);font-size:.7rem;}
+.order-obs{
+  background:var(--dark3);border-left:3px solid var(--orange);
+  border-radius:0 6px 6px 0;padding:8px 12px;
+  font-size:.76rem;color:var(--muted);margin-top:8px;font-style:italic;
+}
+.order-footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.btn-act{
+  padding:8px 13px;border-radius:8px;font-size:.75rem;font-weight:800;
+  border:none;display:flex;align-items:center;gap:6px;transition:all .2s;
+}
+.act-confirmar{background:rgba(245,158,11,.12);color:#fbbf24;}.act-confirmar:hover{background:rgba(245,158,11,.22);}
+.act-preparar{background:rgba(232,93,4,.12);color:var(--orange);}.act-preparar:hover{background:rgba(232,93,4,.22);}
+.act-pronto{background:rgba(34,197,94,.12);color:#4ade80;}.act-pronto:hover{background:rgba(34,197,94,.22);}
+.act-entregar{background:rgba(168,85,247,.12);color:#c084fc;}.act-entregar:hover{background:rgba(168,85,247,.22);}
+.act-entregue{background:rgba(34,197,94,.07);color:#16a34a;}.act-entregue:hover{background:rgba(34,197,94,.15);}
+.act-msg{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--border);}.act-msg:hover{color:#fff;}
+.act-cancel{background:rgba(239,68,68,.08);color:#fca5a5;border:1px solid rgba(239,68,68,.15);}.act-cancel:hover{background:rgba(239,68,68,.15);}
+.act-done{font-size:.76rem;color:var(--green);display:flex;align-items:center;gap:5px;}
+.no-data{text-align:center;padding:60px 20px;color:var(--muted);}
+.no-data .ico{font-size:2.8rem;margin-bottom:12px;opacity:.3;}
+
+/* Filtros */
+.filters-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.filter-btn{
+  padding:6px 14px;border-radius:20px;font-size:.76rem;font-weight:700;
+  border:1px solid var(--border);background:var(--dark3);color:var(--muted);
+  transition:all .2s;
+}
+.filter-btn:hover{color:var(--text);}
+.filter-btn.active{background:rgba(232,93,4,.13);color:var(--orange);border-color:rgba(232,93,4,.3);}
+
+/* ══════════════ FINANCEIRO ══════════════ */
+.fin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px;}
+@media(max-width:900px){.fin-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.fin-grid{grid-template-columns:1fr;}}
+.fin-card{background:var(--dark2);border:1px solid var(--border);border-radius:14px;padding:18px;}
+.fin-card h4{font-family:var(--f-head);font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+.fin-val{font-family:var(--f-head);font-size:1.8rem;color:#fff;font-weight:700;margin-bottom:4px;}
+.fin-sub{font-size:.74rem;color:var(--muted);}
+.fin-card.c-green{border-color:rgba(34,197,94,.2);}.fin-card.c-green .fin-val{color:var(--green);}
+.fin-card.c-orange{border-color:rgba(232,93,4,.25);}.fin-card.c-orange .fin-val{color:var(--orange);}
+.fin-card.c-purple{border-color:rgba(168,85,247,.2);}.fin-card.c-purple .fin-val{color:var(--purple);}
+.fin-list{margin-top:6px;}
+.fin-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:.82rem;}
+.fin-row:last-child{border-bottom:none;}
+.fin-row-key{color:var(--muted);}
+.fin-row-val{color:#fff;font-weight:700;}
+.periodo-sel{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+.periodo-btn{padding:5px 12px;border-radius:20px;font-size:.74rem;font-weight:700;border:1px solid var(--border);background:var(--dark3);color:var(--muted);transition:all .2s;}
+.periodo-btn.active{background:rgba(232,93,4,.12);color:var(--orange);border-color:rgba(232,93,4,.3);}
+
+/* ══════════════ CLIENTES ══════════════ */
+.cust-grid{display:flex;flex-direction:column;gap:10px;}
+.cust-card{background:var(--dark2);border:1px solid var(--border);border-radius:12px;padding:15px;display:flex;align-items:center;gap:13px;}
+.cust-av{width:46px;height:46px;border-radius:50%;background:var(--dark3);border:2px solid rgba(232,93,4,.25);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.cust-info{flex:1;min-width:0;}
+.cust-name{font-weight:800;font-size:.9rem;color:#fff;margin-bottom:2px;}
+.cust-meta{font-size:.74rem;color:var(--muted);}
+.cust-right{text-align:right;flex-shrink:0;}
+.cust-total{font-family:var(--f-head);font-size:1rem;color:var(--orange);font-weight:700;}
+.cust-pedidos{font-size:.72rem;color:var(--muted);margin-top:2px;}
+
+/* ══════════════ CARDÁPIO ══════════════ */
+.menu-sec-hdr{
+  font-family:var(--f-head);font-size:.88rem;color:#fff;
+  text-transform:uppercase;letter-spacing:1px;
+  margin:20px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--border);
+}
+.menu-items{display:flex;flex-direction:column;gap:8px;margin-bottom:4px;}
+.menu-row{
+  background:var(--dark2);border:1px solid var(--border);
+  border-radius:11px;padding:12px 14px;
+  display:flex;align-items:center;gap:12px;
+}
+.menu-img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--dark3);}
+.menu-info{flex:1;min-width:0;}
+.menu-nome{font-weight:800;font-size:.86rem;color:#fff;margin-bottom:2px;}
+.menu-price{font-family:var(--f-head);font-size:.92rem;color:var(--orange);}
+.menu-acts{display:flex;gap:6px;flex-shrink:0;}
+.btn-edit-p{padding:6px 11px;background:rgba(232,93,4,.1);border:none;border-radius:7px;color:var(--orange);font-size:.72rem;font-weight:700;display:flex;align-items:center;gap:4px;transition:background .2s;}
+.btn-edit-p:hover{background:rgba(232,93,4,.2);}
+.btn-tog{padding:6px 10px;border-radius:7px;font-size:.72rem;font-weight:700;border:none;transition:all .2s;}
+.btn-tog.on{background:rgba(34,197,94,.1);color:#4ade80;}
+.btn-tog.off{background:rgba(239,68,68,.1);color:#fca5a5;}
+
+/* ══════════════ MENSAGENS ══════════════ */
+.msgs-layout{display:grid;grid-template-columns:260px 1fr;gap:14px;height:calc(100vh - 102px);}
+@media(max-width:760px){.msgs-layout{grid-template-columns:1fr;height:auto;}}
+.conv-panel{background:var(--dark2);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;}
+.conv-hdr{padding:14px 16px;font-family:var(--f-head);font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.conv-list{flex:1;overflow-y:auto;}
+.conv-item{padding:13px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;}
+.conv-item:hover{background:rgba(255,255,255,.04);}
+.conv-item.active{background:rgba(232,93,4,.08);}
+.conv-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;}
+.conv-name{font-weight:800;font-size:.82rem;color:#fff;}
+.conv-time{font-size:.66rem;color:var(--muted);}
+.conv-prev{font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;}
+.conv-unread{background:var(--orange);color:#fff;border-radius:50%;width:17px;height:17px;font-size:.63rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.chat-area{background:var(--dark2);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;}
+.chat-area-hdr{padding:14px 18px;border-bottom:1px solid var(--border);background:var(--dark3);flex-shrink:0;display:flex;align-items:center;gap:11px;}
+.chat-area-name{font-weight:800;font-size:.9rem;color:#fff;}
+.chat-area-sub{font-size:.72rem;color:var(--muted);}
+.chat-area-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:200px;}
+.amsg{max-width:78%;padding:9px 13px;border-radius:14px;font-size:.83rem;line-height:1.45;}
+.amsg.loja{background:rgba(232,93,4,.14);border:1px solid rgba(232,93,4,.2);align-self:flex-end;border-bottom-right-radius:4px;}
+.amsg.cliente{background:var(--dark3);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px;}
+.amsg-time{font-size:.63rem;opacity:.6;margin-top:3px;text-align:right;}
+.amsg.cliente .amsg-time{text-align:left;}
+.chat-area-ftr{padding:11px 13px;border-top:1px solid var(--border);background:var(--dark3);display:flex;gap:8px;flex-shrink:0;}
+.adm-inp{flex:1;background:var(--dark);border:1.5px solid var(--border);border-radius:20px;padding:9px 14px;color:#fff;font-family:var(--f-body);font-size:.86rem;outline:none;transition:border-color .2s;}
+.adm-inp:focus{border-color:var(--orange);}
+.adm-inp::placeholder{color:var(--muted);}
+.btn-send{width:38px;height:38px;background:var(--orange);border:none;border-radius:50%;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.88rem;flex-shrink:0;transition:background .2s;}
+.btn-send:hover{background:var(--orange-d);}
+.no-conv-sel{display:flex;align-items:center;justify-content:center;flex:1;flex-direction:column;gap:10px;color:var(--muted);text-align:center;padding:40px;}
+
+/* ══════════════ CONFIG ══════════════ */
+.cfg-grid{display:grid;gap:16px;max-width:580px;}
+.cfg-card{background:var(--dark2);border:1px solid var(--border);border-radius:14px;padding:20px;}
+.cfg-card h4{font-family:var(--f-head);font-size:.88rem;color:#fff;margin-bottom:16px;display:flex;align-items:center;gap:8px;letter-spacing:.5px;}
+.cfg-field{margin-bottom:12px;}
+.cfg-field label{display:block;font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;}
+.cfg-inp{width:100%;background:var(--dark3);border:1.5px solid var(--border);border-radius:9px;padding:10px 13px;color:#fff;font-family:var(--f-body);font-size:.9rem;outline:none;transition:border-color .2s;}
+.cfg-inp:focus{border-color:var(--orange);}
+.btn-save{background:var(--orange);color:#fff;border:none;border-radius:9px;padding:10px 20px;font-family:var(--f-body);font-size:.84rem;font-weight:800;display:flex;align-items:center;gap:6px;transition:background .2s;}
+.btn-save:hover{background:var(--orange-d);}
+
+/* Price modal */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9000;display:none;align-items:center;justify-content:center;}
+.overlay.open{display:flex;}
+.modal-box{background:var(--dark2);border:1px solid var(--border2);border-radius:18px;padding:26px;width:90%;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.modal-box h4{font-family:var(--f-head);font-size:1.05rem;margin-bottom:16px;color:#fff;}
+.modal-box input{width:100%;background:var(--dark3);border:1.5px solid var(--border);border-radius:9px;padding:11px 14px;color:#fff;font-family:var(--f-body);font-size:1.05rem;outline:none;margin-bottom:14px;transition:border-color .2s;}
+.modal-box input:focus{border-color:var(--orange);}
+.modal-btns{display:flex;gap:8px;}
+.modal-btns button{flex:1;padding:11px;border-radius:9px;font-family:var(--f-body);font-weight:800;font-size:.86rem;border:none;}
+.btn-mcancel{background:var(--dark3);color:var(--muted);}
+.btn-msave{background:var(--orange);color:#fff;}
+
+/* Mobile sidebar overlay */
+.sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:90;}
+.sb-overlay.open{display:block;}
+@media(max-width:800px){
+  .sidebar{position:fixed;top:0;left:0;height:100%;transform:translateX(-100%);z-index:95;}
+  .sidebar.open{transform:translateX(0);}
+  .btn-hamburguer{display:flex;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .msgs-layout{grid-template-columns:1fr;height:auto;}
+}
+
+/* Toast */
+/* ══════════════ AVALIAÇÕES ══════════════ */
+.aval-card{background:var(--dark2);border:1px solid var(--border);border-radius:14px;padding:18px;}
+.aval-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;}
+.aval-stars{font-size:1.1rem;letter-spacing:2px;}
+.aval-meta{font-size:.74rem;color:var(--muted);}
+.aval-pedido{font-size:.8rem;color:var(--orange);font-weight:700;margin-bottom:6px;}
+.aval-txt{font-size:.85rem;color:var(--text);line-height:1.55;background:var(--dark3);border-left:3px solid var(--orange);border-radius:0 8px 8px 0;padding:10px 14px;font-style:italic;}
+.aval-media-big{font-family:var(--f-head);font-size:3rem;color:#fff;line-height:1;}
+.aval-barra{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:.78rem;}
+.aval-barra-track{flex:1;height:6px;background:var(--dark3);border-radius:3px;overflow:hidden;}
+.aval-barra-fill{height:100%;background:var(--orange);border-radius:3px;transition:width .4s;}
+
+/* ══════════════ EQUIPE ══════════════ */
+.equipe-card{background:var(--dark2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;}
+.equipe-av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.av-gerente{background:rgba(168,85,247,.15);border:2px solid rgba(168,85,247,.3);color:var(--purple);}
+.av-cozinha{background:rgba(232,93,4,.15);border:2px solid rgba(232,93,4,.3);color:var(--orange);}
+.av-garcom{background:rgba(59,130,246,.15);border:2px solid rgba(59,130,246,.3);color:var(--blue);}
+.equipe-info{flex:1;min-width:0;}
+.equipe-nome{font-weight:800;font-size:.9rem;color:#fff;margin-bottom:2px;}
+.equipe-meta{font-size:.74rem;color:var(--muted);}
+.equipe-role-badge{padding:3px 10px;border-radius:20px;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;}
+.rb-gerente{background:rgba(168,85,247,.15);color:var(--purple);}
+.rb-cozinha{background:rgba(232,93,4,.13);color:var(--orange);}
+.rb-garcom{background:rgba(59,130,246,.13);color:var(--blue);}
+.perm-tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:.65rem;font-weight:700;background:rgba(255,255,255,.06);color:var(--muted);margin:2px 2px 0 0;}
+.eq-modal{background:var(--dark2);border:1px solid var(--border2);border-radius:18px;padding:28px;width:90%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.eq-modal h4{font-family:var(--f-head);font-size:1rem;margin-bottom:18px;color:#fff;display:flex;align-items:center;gap:8px;}
+.role-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
+.role-opt{padding:10px 6px;border-radius:10px;border:2px solid var(--border);background:var(--dark3);text-align:center;cursor:pointer;transition:all .2s;}
+.role-opt.sel-gerente{border-color:var(--purple);background:rgba(168,85,247,.1);}
+.role-opt.sel-cozinha{border-color:var(--orange);background:rgba(232,93,4,.1);}
+.role-opt.sel-garcom{border-color:var(--blue);background:rgba(59,130,246,.1);}
+.role-opt-icon{font-size:1.4rem;display:block;margin-bottom:4px;}
+.role-opt-lbl{font-size:.72rem;font-weight:800;color:var(--muted);}
+.role-opt.sel-gerente .role-opt-lbl{color:var(--purple);}
+.role-opt.sel-cozinha .role-opt-lbl{color:var(--orange);}
+.role-opt.sel-garcom .role-opt-lbl{color:var(--blue);}
+.perm-checkboxes{background:var(--dark3);border-radius:10px;padding:12px 14px;margin-bottom:14px;}
+.perm-checkboxes label{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);padding:4px 0;cursor:pointer;}
+.perm-checkboxes label input{accent-color:var(--orange);}
+
+.toast{
+  position:fixed;bottom:22px;right:22px;
+  background:var(--dark2);border:1px solid var(--border2);
+  color:#fff;padding:11px 20px;border-radius:12px;
+  font-weight:700;font-size:.84rem;z-index:9999;
+  opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none;
+  max-width:320px;
+}
+.toast.show{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- ══════════ PÁGINA DE LOGIN ══════════ -->
+<div id="loginPage">
+  <div class="login-box">
+    <div class="login-brand">
+      <img src="logo.png" alt="D'Billy's Logo">
+      <div class="login-brand-title">D'BILLY'S</div>
+      <div class="login-brand-sub">Painel Administrativo<br>Burguer &amp; BBQ</div>
+    </div>
+    <div class="login-field">
+      <label>Usuário</label>
+      <input type="text" class="login-inp" id="loginUser" placeholder="admin" autocomplete="username">
+    </div>
+    <div class="login-field">
+      <label>Senha</label>
+      <input type="password" class="login-inp" id="loginPass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="btn-login" onclick="doLogin()">
+      <i class="fa-solid fa-lock-open"></i> Entrar no Painel
+    </button>
+    <div class="login-err" id="loginErr"><i class="fa-solid fa-triangle-exclamation"></i> Usuário ou senha incorretos</div>
+    <div class="login-hint">Acesso restrito ao administrador</div>
+    <div style="margin-top:18px;padding:12px 16px;background:rgba(232,93,4,.07);border:1px solid rgba(232,93,4,.2);border-radius:10px;font-size:.76rem;color:var(--muted);line-height:1.8;text-align:left;">
+      <div style="font-weight:800;color:var(--orange);margin-bottom:4px;font-size:.72rem;text-transform:uppercase;letter-spacing:.6px;">🔑 Credenciais padrão</div>
+      <div>Usuário: <span style="color:var(--text);font-weight:700;font-family:monospace;">admin</span></div>
+      <div>Senha: <span style="color:var(--text);font-weight:700;font-family:monospace;">dbillys2025</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DASHBOARD ══════════ -->
+<div id="dashPage">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-logo">
+      <img src="logo.png" alt="Logo">
+      <div>
+        <div class="sb-logo-text">D'BILLY'S</div>
+        <div class="sb-logo-sub">ADMIN PANEL</div>
+      </div>
+    </div>
+    <nav class="sb-nav">
+      <button class="nav-btn active" onclick="goPanel('pedidos')" id="nb-pedidos">
+        <i class="fa-solid fa-receipt"></i> Pedidos
+        <span class="nav-badge" id="nbPedidos" style="display:none">0</span>
+      </button>
+      <button class="nav-btn" onclick="goPanel('financeiro')" id="nb-financeiro">
+        <i class="fa-solid fa-chart-line"></i> Financeiro
+      </button>
+      <button class="nav-btn" onclick="goPanel('clientes')" id="nb-clientes">
+        <i class="fa-solid fa-users"></i> Clientes
+      </button>
+      <button class="nav-btn" onclick="goPanel('cardapio')" id="nb-cardapio">
+        <i class="fa-solid fa-utensils"></i> Cardápio
+      </button>
+      <button class="nav-btn" onclick="goPanel('mensagens')" id="nb-mensagens">
+        <i class="fa-solid fa-comments"></i> Mensagens
+        <span class="nav-badge" id="nbMsgs" style="display:none">0</span>
+      </button>
+      <button class="nav-btn" onclick="goPanel('avaliacoes')" id="nb-avaliacoes">
+        <i class="fa-solid fa-star"></i> Avaliações
+        <span class="nav-badge" id="nbAval" style="display:none">0</span>
+      </button>
+      <button class="nav-btn" onclick="goPanel('equipe')" id="nb-equipe">
+        <i class="fa-solid fa-users-gear"></i> Equipe
+      </button>
+      <div class="nav-sep"></div>
+      <button class="nav-btn" onclick="goPanel('config')" id="nb-config">
+        <i class="fa-solid fa-gear"></i> Configurações
+      </button>
+      <a href="cozinha.html" class="nav-btn" style="text-decoration:none;" target="_blank">
+        <i class="fa-solid fa-fire-burner"></i> Tela Cozinha
+        <span style="font-size:.6rem;background:rgba(232,93,4,.2);color:var(--orange);padding:2px 6px;border-radius:8px;margin-left:auto;">↗</span>
+      </a>
+      <a href="index.html" class="nav-btn" style="text-decoration:none;">
+        <i class="fa-solid fa-store"></i> Ver Site
+      </a>
+    </nav>
+    <div class="sb-bottom">
+      <div class="store-row">
+        <span class="store-lbl open" id="storeLbl">🟢 Loja Aberta</span>
+        <label class="toggle">
+          <input type="checkbox" id="storeChk" checked onchange="toggleLoja()">
+          <div class="tslider"></div>
+        </label>
+      </div>
+      <button class="nav-btn" onclick="sair()" style="color:var(--red);">
+        <i class="fa-solid fa-right-from-bracket"></i> Sair
+      </button>
+    </div>
+  </aside>
+  <div class="sb-overlay" id="sbOv" onclick="closeSb()"></div>
+
+  <!-- MAIN -->
+  <div class="main-area">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="btn-hamburguer" onclick="openSb()"><i class="fa-solid fa-bars"></i></button>
+        <span class="page-title" id="pageTitle">Pedidos</span>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-sm" onclick="refresh()"><i class="fa-solid fa-rotate-right"></i> Atualizar</button>
+        <button class="btn-sm orange" id="topPendBtn">0 em aberto</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ── PEDIDOS ── -->
+      <div class="panel active" id="panel-pedidos">
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="filters-row">
+          <button class="filter-btn active" data-filtro="ativos" onclick="filtrarPedidos('ativos',this)">🟡 Em Andamento</button>
+          <button class="filter-btn" data-filtro="historico" onclick="filtrarPedidos('historico',this)">✅ Entregues</button>
+          <button class="filter-btn" data-filtro="cancelados" onclick="filtrarPedidos('cancelados',this)">🔴 Cancelados</button>
+          <button class="filter-btn" data-filtro="todos" onclick="filtrarPedidos('todos',this)">Todos</button>
+        </div>
+        <div class="sec-title">
+          Pedidos <span class="sec-title-count" id="ordCountLbl"></span>
+        </div>
+        <div class="orders-list" id="ordersList"></div>
+      </div>
+
+      <!-- ── FINANCEIRO ── -->
+      <div class="panel" id="panel-financeiro">
+        <div class="periodo-sel">
+          <button class="periodo-btn active" onclick="setPeriodo('hoje',this)">Hoje</button>
+          <button class="periodo-btn" onclick="setPeriodo('semana',this)">Esta Semana</button>
+          <button class="periodo-btn" onclick="setPeriodo('mes',this)">Este Mês</button>
+          <button class="periodo-btn" onclick="setPeriodo('total',this)">Total</button>
+        </div>
+        <div class="fin-grid" id="finGrid"></div>
+        <div class="sec-title">Últimas Transações <span class="sec-title-count" id="finOrdCount"></span></div>
+        <div class="fin-card" style="max-width:700px;">
+          <div class="fin-list" id="finList"></div>
+        </div>
+      </div>
+
+      <!-- ── CLIENTES ── -->
+      <div class="panel" id="panel-clientes">
+        <div class="sec-title">Clientes <span class="sec-title-count" id="custCount"></span></div>
+        <div class="cust-grid" id="custGrid"></div>
+      </div>
+
+      <!-- ── CARDÁPIO ── -->
+      <div class="panel" id="panel-cardapio">
+        <div id="cardapioEd" style="max-width:700px;"></div>
+      </div>
+
+      <!-- ── MENSAGENS ── -->
+      <div class="panel" id="panel-mensagens">
+        <div class="msgs-layout">
+          <div class="conv-panel">
+            <div class="conv-hdr">Conversas</div>
+            <div class="conv-list" id="convList"></div>
+          </div>
+          <div class="chat-area" id="chatArea">
+            <div class="no-conv-sel">
+              <i class="fa-solid fa-comments" style="font-size:2.4rem;opacity:.25;"></i>
+              <p style="font-weight:800;">Selecione uma conversa</p>
+              <span style="font-size:.8rem;">para responder ao cliente</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── AVALIAÇÕES ── -->
+      <div class="panel" id="panel-avaliacoes">
+        <div class="stats-grid" id="avalStats"></div>
+        <div class="filters-row">
+          <button class="filter-btn active" data-aval="todas" onclick="filtrarAval('todas',this)">⭐ Todas</button>
+          <button class="filter-btn" data-aval="5" onclick="filtrarAval('5',this)">5 estrelas</button>
+          <button class="filter-btn" data-aval="4" onclick="filtrarAval('4',this)">4 estrelas</button>
+          <button class="filter-btn" data-aval="3" onclick="filtrarAval('3',this)">3 estrelas</button>
+          <button class="filter-btn" data-aval="baixa" onclick="filtrarAval('baixa',this)">⚠️ 1-2 estrelas</button>
+        </div>
+        <div class="sec-title">Avaliações dos Clientes <span class="sec-title-count" id="avalCount"></span></div>
+        <div id="avalList" style="display:flex;flex-direction:column;gap:12px;max-width:700px;"></div>
+      </div>
+
+      <!-- ── EQUIPE ── -->
+      <div class="panel" id="panel-equipe">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+          <div class="sec-title" style="margin-bottom:0;">Membros da Equipe <span class="sec-title-count" id="equipeCount"></span></div>
+          <button class="btn-sm orange" onclick="abrirModalEquipe()"><i class="fa-solid fa-plus"></i> Novo Membro</button>
+        </div>
+        <!-- Cards de role -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;" id="roleCards">
+          <div class="stat-card" style="border-color:rgba(168,85,247,.25);">
+            <div class="stat-lbl" style="color:var(--purple);">👔 Gerentes</div>
+            <div class="stat-val" style="color:var(--purple);" id="cntGerente">0</div>
+            <div class="stat-sub">acesso total ao admin</div>
+          </div>
+          <div class="stat-card" style="border-color:rgba(232,93,4,.25);">
+            <div class="stat-lbl" style="color:var(--orange);">🍔 Cozinheiros</div>
+            <div class="stat-val" style="color:var(--orange);" id="cntCozinha">0</div>
+            <div class="stat-sub">tela de cozinha</div>
+          </div>
+          <div class="stat-card" style="border-color:rgba(59,130,246,.25);">
+            <div class="stat-lbl" style="color:var(--blue);">🧾 Garçons</div>
+            <div class="stat-val" style="color:var(--blue);" id="cntGarcom">0</div>
+            <div class="stat-sub">pedidos + cardápio</div>
+          </div>
+        </div>
+        <div id="equipeList" style="display:flex;flex-direction:column;gap:10px;max-width:700px;"></div>
+      </div>
+
+      <!-- ── CONFIG ── -->
+      <div class="panel" id="panel-config">
+        <div class="cfg-grid">
+          <div class="cfg-card">
+            <h4><i class="fa-solid fa-store" style="color:var(--orange);"></i> Estabelecimento</h4>
+            <div class="cfg-field"><label>Nome</label><input class="cfg-inp" id="cfgNome" value="D'Billy's Burguer BBQ"></div>
+            <div class="cfg-field"><label>WhatsApp</label><input class="cfg-inp" id="cfgWpp" value="5547999999999" type="tel"></div>
+            <div class="cfg-field"><label>Endereço</label><input class="cfg-inp" id="cfgEnd" value="Av. Martin Luther, 72 — Nações, Balneário Camboriú — SC, 88338-038"></div>
+            <button class="btn-save" onclick="toast('✅ Configurações salvas!')"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+          </div>
+          <div class="cfg-card">
+            <h4><i class="fa-solid fa-clock" style="color:var(--orange);"></i> Horários</h4>
+            <div class="cfg-field"><label>Seg — Qui</label><input class="cfg-inp" value="18:00 — 23:30"></div>
+            <div class="cfg-field"><label>Sex — Sáb</label><input class="cfg-inp" value="18:00 — 00:00"></div>
+            <div class="cfg-field"><label>Domingo</label><input class="cfg-inp" value="18:00 — 23:30"></div>
+            <button class="btn-save" onclick="toast('✅ Horários salvos!')"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+          </div>
+          <div class="cfg-card">
+            <h4><i class="fa-solid fa-motorcycle" style="color:var(--orange);"></i> Delivery</h4>
+            <div class="cfg-field"><label>Tempo Delivery (min)</label><input class="cfg-inp" id="cfgTD" type="number" value="25"></div>
+            <div class="cfg-field"><label>Tempo Retirada (min)</label><input class="cfg-inp" id="cfgTR" type="number" value="15"></div>
+            <div class="cfg-field"><label>Taxa de Entrega</label><input class="cfg-inp" value="Grátis"></div>
+            <div class="cfg-field"><label>Pedido Mínimo</label><input class="cfg-inp" value="Sem mínimo"></div>
+            <button class="btn-save" onclick="salvarDelivery()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+          </div>
+
+          <!-- ── TEMPO DE ESPERA AO VIVO ── -->
+          <div class="cfg-card" style="border-color:rgba(232,93,4,.2);">
+            <h4><i class="fa-solid fa-clock-rotate-left" style="color:var(--orange);"></i> Tempo de Espera Ao Vivo</h4>
+            <p style="font-size:.78rem;color:var(--muted);margin-bottom:14px;line-height:1.5;">Este valor aparece ao cliente na página inicial com "Agora ~XX min". Atualize conforme o movimento da noite.</p>
+            <div class="cfg-field">
+              <label>Espera Atual (min)</label>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <input class="cfg-inp" id="cfgWaitTime" type="number" min="5" max="120" value="25" style="flex:1;">
+                <div style="display:flex;gap:6px;">
+                  <button onclick="ajustarWait(-5)" style="background:var(--dark4);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:800;font-size:.9rem;">−5</button>
+                  <button onclick="ajustarWait(5)" style="background:var(--orange);border:none;color:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:800;font-size:.9rem;">+5</button>
+                </div>
+              </div>
+            </div>
+            <div style="background:var(--dark3);border-radius:10px;padding:12px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--muted);">
+              <i class="fa-solid fa-circle-info" style="color:var(--orange);"></i>
+              Clientes veem: <strong style="color:#fff;margin-left:4px;" id="waitPreview">Agora ~25 min</strong>
+            </div>
+            <button class="btn-save" onclick="salvarWaitTime()"><i class="fa-solid fa-floppy-disk"></i> Publicar Tempo</button>
+          </div>
+
+          <!-- ── ÁREA DE COBERTURA ── -->
+          <div class="cfg-card">
+            <h4><i class="fa-solid fa-map-location-dot" style="color:var(--orange);"></i> Área de Cobertura</h4>
+            <p style="font-size:.78rem;color:var(--muted);margin-bottom:14px;line-height:1.5;">Bairros atendidos exibidos na página inicial. Um por linha.</p>
+            <div class="cfg-field">
+              <label>Bairros Atendidos</label>
+              <textarea class="cfg-inp" id="cfgBairros" rows="8" style="height:auto;resize:vertical;line-height:1.6;">Nações
+Centro
+Municípios
+Vila Real
+Barra
+Pioneiros
+Gravatá
+Internações
+Das Nações
+Meia Praia</textarea>
+            </div>
+            <button class="btn-save" onclick="salvarBairros()"><i class="fa-solid fa-floppy-disk"></i> Salvar Cobertura</button>
+          </div>
+
+          <!-- ── AVALIAÇÃO PÓS-ENTREGA ── -->
+          <div class="cfg-card">
+            <h4><i class="fa-solid fa-star" style="color:var(--orange);"></i> Avaliação Pós-Entrega</h4>
+            <p style="font-size:.78rem;color:var(--muted);margin-bottom:14px;line-height:1.5;">Link enviado via WhatsApp ao marcar pedido como "Entregue". O cliente recebe uma mensagem com o link de avaliação.</p>
+            <div class="cfg-field">
+              <label>Link de Avaliação</label>
+              <input class="cfg-inp" id="cfgRatingLink" placeholder="https://g.page/r/seu-link-google" value="https://g.page/r/dbillys">
+            </div>
+            <div class="cfg-field">
+              <label>Mensagem Personalizada</label>
+              <textarea class="cfg-inp" id="cfgRatingMsg" rows="3" style="height:auto;resize:vertical;">Olá {nome}! 🍔 Esperamos que tenha curtido muito! Nos ajude com uma avaliação rápida: {link}</textarea>
+            </div>
+            <div style="background:var(--dark3);border-radius:10px;padding:12px;margin-bottom:14px;font-size:.78rem;color:var(--muted);line-height:1.5;">
+              <i class="fa-solid fa-circle-info" style="color:var(--orange);margin-right:6px;"></i>
+              Use <code style="color:var(--orange);">{nome}</code> e <code style="color:var(--orange);">{link}</code> como variáveis.
+            </div>
+            <button class="btn-save" onclick="salvarAvaliacao()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+          </div>
+
+          <div class="cfg-card">
+            <h4><i class="fa-solid fa-shield-halved" style="color:var(--orange);"></i> Segurança</h4>
+            <div class="cfg-field"><label>Nova Senha</label><input class="cfg-inp" id="cfgNP" type="password" placeholder="Nova senha"></div>
+            <div class="cfg-field"><label>Confirmar Senha</label><input class="cfg-inp" id="cfgCP" type="password" placeholder="Confirmar senha"></div>
+            <button class="btn-save" onclick="trocarSenha()"><i class="fa-solid fa-key"></i> Alterar Senha</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main-area -->
+</div><!-- /dashPage -->
+
+<!-- Price Modal -->
+<div class="overlay" id="priceOv">
+  <div class="modal-box">
+    <h4 id="priceTitle">Editar Preço</h4>
+    <input type="number" step="0.01" min="0" id="priceInput" placeholder="Ex: 39.90">
+    <div class="modal-btns">
+      <button class="btn-mcancel" onclick="closePM()">Cancelar</button>
+      <button class="btn-msave" onclick="savePM()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Equipe -->
+<div class="overlay" id="equipeOv">
+  <div class="eq-modal">
+    <h4><i class="fa-solid fa-user-plus" style="color:var(--orange);"></i> <span id="eqModalTitle">Novo Membro</span></h4>
+    <div class="cfg-field">
+      <label>Nome</label>
+      <input class="cfg-inp" id="eqNome" placeholder="Ex: João Silva">
+    </div>
+    <div class="cfg-field">
+      <label>Usuário (login)</label>
+      <input class="cfg-inp" id="eqUser" placeholder="Ex: joao" autocomplete="off">
+    </div>
+    <div class="cfg-field">
+      <label>Senha</label>
+      <input class="cfg-inp" id="eqSenha" type="password" placeholder="Mínimo 4 caracteres">
+    </div>
+    <div class="cfg-field">
+      <label>Função</label>
+      <div class="role-selector">
+        <div class="role-opt" id="ro-gerente" onclick="selecionarRole('gerente')">
+          <span class="role-opt-icon">👔</span>
+          <span class="role-opt-lbl">Gerente</span>
+        </div>
+        <div class="role-opt" id="ro-cozinha" onclick="selecionarRole('cozinha')">
+          <span class="role-opt-icon">🍔</span>
+          <span class="role-opt-lbl">Cozinheiro</span>
+        </div>
+        <div class="role-opt" id="ro-garcom" onclick="selecionarRole('garcom')">
+          <span class="role-opt-icon">🧾</span>
+          <span class="role-opt-lbl">Garçom</span>
+        </div>
+      </div>
+    </div>
+    <div class="cfg-field">
+      <label>Permissões</label>
+      <div class="perm-checkboxes" id="permBoxes">
+        <label><input type="checkbox" id="perm-pedidos"> <span>Ver Pedidos</span></label>
+        <label><input type="checkbox" id="perm-cozinha"> <span>Tela de Cozinha</span></label>
+        <label><input type="checkbox" id="perm-cardapio"> <span>Editar Cardápio</span></label>
+        <label><input type="checkbox" id="perm-financeiro"> <span>Financeiro</span></label>
+        <label><input type="checkbox" id="perm-equipe"> <span>Gerenciar Equipe</span></label>
+        <label><input type="checkbox" id="perm-config"> <span>Configurações</span></label>
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-mcancel" onclick="fecharModalEquipe()">Cancelar</button>
+      <button class="btn-msave" id="eqSaveBtn" onclick="salvarMembro()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+// ═══════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════
+let adminPass = localStorage.getItem('dbillys_admin_pass') || 'dbillys2025';
+
+// Verificar sessão ao carregar — persiste localStorage para sobreviver ao F5
+(function checkSession() {
+  const ok = localStorage.getItem('dbillys_admin_ok');
+  const ts = parseInt(localStorage.getItem('dbillys_admin_ts') || '0');
+  const SESSION_TTL = 24 * 60 * 60 * 1000; // 24 horas
+  if (ok === '1' && (Date.now() - ts) < SESSION_TTL) {
+    document.getElementById('loginPage').style.display = 'none';
+    const dash = document.getElementById('dashPage');
+    dash.style.display = 'flex';
+    initDash();
+  }
+})();
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  if (u === 'admin' && p === adminPass) {
+    localStorage.setItem('dbillys_admin_ok', '1');
+    localStorage.setItem('dbillys_admin_ts', Date.now());
+    document.getElementById('loginPage').style.display = 'none';
+    const dash = document.getElementById('dashPage');
+    dash.style.display = 'flex';
+    initDash();
+  } else {
+    const e = document.getElementById('loginErr');
+    e.style.display = 'block';
+    document.getElementById('loginPass').value = '';
+    document.getElementById('loginPass').focus();
+    setTimeout(() => e.style.display = 'none', 3000);
+  }
+}
+
+function sair() {
+  localStorage.removeItem('dbillys_admin_ok');
+  localStorage.removeItem('dbillys_admin_ts');
+  window.location.reload();
+}
+
+function trocarSenha() {
+  const np = document.getElementById('cfgNP').value;
+  const cp = document.getElementById('cfgCP').value;
+  if (!np) { toast('⚠️ Digite a nova senha'); return; }
+  if (np.length < 4) { toast('⚠️ Senha muito curta (mín. 4 caracteres)'); return; }
+  if (np !== cp) { toast('⚠️ Senhas não coincidem'); return; }
+  adminPass = np;
+  localStorage.setItem('dbillys_admin_pass', np);
+  document.getElementById('cfgNP').value = '';
+  document.getElementById('cfgCP').value = '';
+  toast('✅ Senha alterada com sucesso!');
+}
+
+// ═══════════════════════════════════════
+// SIDEBAR / PANELS
+// ═══════════════════════════════════════
+function openSb() { document.getElementById('sidebar').classList.add('open'); document.getElementById('sbOv').classList.add('open'); }
+function closeSb() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sbOv').classList.remove('open'); }
+
+const TITLES = { pedidos:'Pedidos', financeiro:'Financeiro', clientes:'Clientes', cardapio:'Cardápio', mensagens:'Mensagens', avaliacoes:'Avaliações', equipe:'Equipe', config:'Configurações' };
+let currentPanel = 'pedidos';
+
+function goPanel(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  const nb = document.getElementById('nb-' + name);
+  if (nb) nb.classList.add('active');
+  document.getElementById('pageTitle').textContent = TITLES[name] || name;
+  currentPanel = name;
+  closeSb();
+  if (name === 'pedidos')     renderPedidos();
+  if (name === 'financeiro')  renderFinanceiro();
+  if (name === 'clientes')    renderClientes();
+  if (name === 'cardapio')    renderCardapio();
+  if (name === 'mensagens')   renderConvs();
+  if (name === 'avaliacoes')  renderAvaliacoes();
+  if (name === 'equipe')      renderEquipe();
+}
+
+function refresh() { goPanel(currentPanel); toast('🔄 Dados atualizados!'); }
+
+// ═══════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════
+function toast(msg) {
+  const t = document.getElementById('toastEl');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ═══════════════════════════════════════
+// STORAGE
+// ═══════════════════════════════════════
+function getOrders()    { return JSON.parse(localStorage.getItem('dbillys_orders')    || '[]'); }
+function getClientes()  { return JSON.parse(localStorage.getItem('dbillys_customers') || '[]'); }
+function getMsgs(id)    { return JSON.parse(localStorage.getItem('dbillys_msg_' + id) || '[]'); }
+function getPrices()    { return JSON.parse(localStorage.getItem('dbillys_prices')    || '{}'); }
+function getDisabled()  { return JSON.parse(localStorage.getItem('dbillys_disabled')  || '{}'); }
+
+function setOrderStatus(id, status) {
+  const orders = getOrders();
+  const i = orders.findIndex(o => o.id === id);
+  if (i < 0) return;
+  orders[i].status = status;
+  orders[i].updatedAt = Date.now();
+  localStorage.setItem('dbillys_orders', JSON.stringify(orders));
+}
+
+function addMsg(id, msg) {
+  const msgs = getMsgs(id); msgs.push(msg);
+  localStorage.setItem('dbillys_msg_' + id, JSON.stringify(msgs));
+  localStorage.setItem('dbillys_msg_upd', id + '_' + Date.now());
+}
+
+// ═══════════════════════════════════════
+// LOJA TOGGLE
+// ═══════════════════════════════════════
+function toggleLoja() {
+  const on = document.getElementById('storeChk').checked;
+  const lbl = document.getElementById('storeLbl');
+  lbl.textContent = on ? '🟢 Loja Aberta' : '🔴 Loja Fechada';
+  lbl.className = 'store-lbl ' + (on ? 'open' : 'closed');
+  localStorage.setItem('dbillys_store_open', on ? '1' : '0');
+  toast(on ? '✅ Loja aberta para pedidos!' : '🔴 Loja fechada para novos pedidos!');
+}
+
+// ═══════════════════════════════════════
+// FORMAT
+// ═══════════════════════════════════════
+function fmt(v)  { return v.toLocaleString('pt-BR', { style:'currency', currency:'BRL' }); }
+function hhmm(ts){ const d = new Date(ts); return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0'); }
+function ddmm(ts){ const d = new Date(ts); return d.getDate().toString().padStart(2,'0')+'/'+(d.getMonth()+1).toString().padStart(2,'0'); }
+
+// ═══════════════════════════════════════
+// PEDIDOS
+// ═══════════════════════════════════════
+const FLOW_DELIVERY = {
+  enviado:    { next:'confirmado', label:'Confirmar Pedido',  cls:'act-confirmar', icon:'fa-check' },
+  confirmado: { next:'preparando', label:'Iniciar Preparo',   cls:'act-preparar',  icon:'fa-fire-burner' },
+  preparando: { next:'pronto',     label:'Marcar Pronto',     cls:'act-pronto',    icon:'fa-bag-shopping' },
+  pronto:     { next:'entrega',    label:'Saiu p/ Entrega',   cls:'act-entregar',  icon:'fa-motorcycle' },
+  entrega:    { next:'entregue',   label:'Confirmar Entrega', cls:'act-entregue',  icon:'fa-house-circle-check' },
+  entregue:   null,
+  cancelado:  null
+};
+const FLOW_RETIRADA = {
+  enviado:    { next:'confirmado', label:'Confirmar Pedido',  cls:'act-confirmar', icon:'fa-check' },
+  confirmado: { next:'preparando', label:'Iniciar Preparo',   cls:'act-preparar',  icon:'fa-fire-burner' },
+  preparando: { next:'pronto',     label:'Marcar Pronto',     cls:'act-pronto',    icon:'fa-bag-shopping' },
+  pronto:     { next:'entregue',   label:'Confirmar Retirada',cls:'act-entregue',  icon:'fa-store' },
+  entregue:   null,
+  cancelado:  null
+};
+const FLOW = FLOW_DELIVERY; // legado
+const SLBL = { enviado:'Enviado', confirmado:'Confirmado', preparando:'Preparando', pronto:'Pronto', entrega:'A Caminho', entregue:'Entregue', cancelado:'Cancelado' };
+const PAGS = { pix:'💸 Pix', dinheiro:'💵 Dinheiro', cartao:'💳 Cartão' };
+let filtroAtual = 'ativos';
+
+function getFlow(order) {
+  return order.entrega === 'retirada' ? FLOW_RETIRADA : FLOW_DELIVERY;
+}
+
+function renderStats(orders) {
+  const hoje = new Date().toDateString();
+  const todayOrd = orders.filter(o => new Date(o.createdAt).toDateString() === hoje && o.status !== 'cancelado');
+  // "Em aberto" = apenas pedidos ativos que precisam de ação (exclui entregues e cancelados)
+  const ativos   = orders.filter(o => !['entregue','cancelado'].includes(o.status));
+  const pending  = ativos.length;
+  const todayRev = todayOrd.reduce((s,o) => s + o.total, 0);
+  const totalRev = orders.filter(o => o.status !== 'cancelado').reduce((s,o) => s + o.total, 0);
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-card c-orange"><div class="stat-lbl">Pedidos Hoje</div><div class="stat-val">${todayOrd.length}</div><div class="stat-sub">${orders.length} no total</div></div>
+    <div class="stat-card"><div class="stat-lbl">Em Aberto</div><div class="stat-val">${pending}</div><div class="stat-sub">aguardando ação</div></div>
+    <div class="stat-card c-green"><div class="stat-lbl">Faturamento Hoje</div><div class="stat-val">${fmt(todayRev)}</div><div class="stat-sub">${fmt(totalRev)} acumulado</div></div>
+    <div class="stat-card c-purple"><div class="stat-lbl">Ticket Médio</div><div class="stat-val">${todayOrd.length ? fmt(todayRev/todayOrd.length) : 'R$ 0'}</div><div class="stat-sub">hoje</div></div>`;
+  const nb = document.getElementById('nbPedidos');
+  nb.style.display = pending > 0 ? 'inline' : 'none';
+  nb.textContent = pending;
+  document.getElementById('topPendBtn').textContent = `${pending} em aberto`;
+}
+
+function filtrarPedidos(filtro, btn) {
+  filtroAtual = filtro;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPedidos();
+}
+
+function renderPedidos() {
+  const all = getOrders();
+  renderStats(all);
+
+  let orders;
+  if (filtroAtual === 'ativos') {
+    orders = all.filter(o => !['entregue','cancelado'].includes(o.status));
+  } else if (filtroAtual === 'historico') {
+    orders = all.filter(o => o.status === 'entregue');
+  } else if (filtroAtual === 'cancelados') {
+    orders = all.filter(o => o.status === 'cancelado');
+  } else {
+    orders = all;
+  }
+  orders = filtroAtual === 'ativos'
+    ? [...orders].sort((a,b) => a.createdAt - b.createdAt)
+    : [...orders].sort((a,b) => b.createdAt - a.createdAt);
+
+  document.getElementById('ordCountLbl').textContent = `(${orders.length})`;
+
+  if (orders.length === 0) {
+    const msgs = { ativos:'🎉 Nenhum pedido ativo no momento', historico:'Nenhum pedido entregue ainda', cancelados:'Nenhum pedido cancelado', todos:'Nenhum pedido encontrado' };
+    document.getElementById('ordersList').innerHTML = `<div class="no-data"><div class="ico">📋</div><p>${msgs[filtroAtual]||'Nenhum pedido encontrado'}</p></div>`;
+    return;
+  }
+
+  document.getElementById('ordersList').innerHTML = orders.slice(0,80).map(o => {
+    const flow = getFlow(o)[o.status];
+    const isNew = (Date.now() - o.createdAt) < 300000 && o.status === 'enviado';
+    const isCancelled = o.status === 'cancelado';
+    const isDone = o.status === 'entregue';
+    const items = o.itens.map(i => `${i.qty}× ${i.nome}`).join(' · ');
+    const tipoIcon = o.entrega === 'retirada' ? 'fa-store' : 'fa-motorcycle';
+    const tipoLabel = o.entrega === 'retirada' ? 'Retirada' : 'Delivery';
+
+    const acoes = isCancelled
+      ? `<button class="btn-act act-reopen" onclick="reabrirPedido('${o.id}')"><i class="fa-solid fa-rotate-left"></i> Reabrir</button>
+         <button class="btn-act act-delete" onclick="excluirPedido('${o.id}')"><i class="fa-solid fa-trash"></i> Excluir</button>`
+      : isDone
+        ? `<span class="act-done"><i class="fa-solid fa-circle-check"></i> Entregue</span>
+           <button class="btn-act act-msg" onclick="irChat('${o.id}')"><i class="fa-solid fa-comment"></i> Mensagem</button>`
+        : `${flow ? `<button class="btn-act ${flow.cls}" onclick="avançar('${o.id}')"><i class="fa-solid ${flow.icon}"></i> ${flow.label}</button>` : ''}
+           <button class="btn-act act-cancel" onclick="cancelar('${o.id}')"><i class="fa-solid fa-ban"></i> Cancelar</button>
+           <button class="btn-act act-msg" onclick="irChat('${o.id}')"><i class="fa-solid fa-comment"></i> Mensagem</button>`;
+
+    return `
+    <div class="order-card ${isNew?'is-new':''} ${isCancelled?'is-cancelled':''} ${isDone?'is-done':''}">
+      <div class="order-head">
+        <div class="order-head-left">
+          <span class="order-id">#${o.id}</span>
+          <span class="order-nome"><i class="fa-solid fa-user" style="font-size:.65rem;"></i> ${o.nome}</span>
+          ${o.telefone ? `<span class="order-nome"><i class="fa-solid fa-phone" style="font-size:.65rem;"></i> ${o.telefone}</span>` : ''}
+          <span class="order-hora">${ddmm(o.createdAt)} ${hhmm(o.createdAt)}</span>
+          <span class="badge b-${o.status}">${SLBL[o.status]||o.status}</span>
+          <span class="badge" style="background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);font-size:.6rem;"><i class="fa-solid ${tipoIcon}" style="margin-right:3px;"></i>${tipoLabel}</span>
+        </div>
+        <span class="order-total-tag">${fmt(o.total)}</span>
+      </div>
+      <div class="order-body">
+        <div class="order-items-txt">${items}</div>
+        <div class="order-detail-row">
+          <span><i class="fa-solid fa-${tipoIcon}"></i> ${tipoLabel}</span>
+          ${o.endereco ? `<span><i class="fa-solid fa-location-dot"></i> ${o.endereco}</span>` : ''}
+          <span><i class="fa-solid fa-credit-card"></i> ${PAGS[o.pagamento]||o.pagamento}</span>
+        </div>
+        ${o.obs ? `<div class="order-obs"><i class="fa-solid fa-comment-dots"></i> ${o.obs}</div>` : ''}
+      </div>
+      <div class="order-footer">${acoes}</div>
+    </div>`;
+  }).join('');
+}
+
+function avançar(id) {
+  const o = getOrders().find(x => x.id === id);
+  if (!o) return;
+  const flow = getFlow(o)[o.status];
+  if (!flow) return;
+  setOrderStatus(id, flow.next);
+  addMsg(id, { from:'loja', text:`Atualização do seu pedido: ${SLBL[flow.next]}! 🍔`, ts:Date.now() });
+  if (flow.next === 'entregue' && o.telefone) {
+    const ratingLink = localStorage.getItem('dbillys_rating_link') || 'https://g.page/r/dbillys';
+    const ratingMsgTpl = localStorage.getItem('dbillys_rating_msg') || 'Olá {nome}! 🍔 Esperamos que tenha curtido muito! Nos ajude com uma avaliação rápida: {link}';
+    const ratingMsg = ratingMsgTpl.replace('{nome}', o.nome||'cliente').replace('{link}', ratingLink);
+    const wppNum = o.telefone.replace(/\D/g,'');
+    const wppLink = `https://wa.me/55${wppNum}?text=${encodeURIComponent(ratingMsg)}`;
+    setTimeout(() => { if (confirm(`Abrir WhatsApp para enviar avaliação para ${o.nome}?`)) window.open(wppLink,'_blank'); }, 300);
+  }
+  renderPedidos();
+  toast(`✅ Pedido #${id} → ${SLBL[flow.next]}`);
+}
+
+function cancelar(id) {
+  if (!confirm(`Cancelar o pedido #${id}?`)) return;
+  setOrderStatus(id, 'cancelado');
+  addMsg(id, { from:'loja', text:`⚠️ Seu pedido #${id} foi cancelado. Entre em contato conosco para mais informações.`, ts:Date.now() });
+  renderPedidos();
+  toast(`🔴 Pedido #${id} cancelado`);
+}
+
+function excluirPedido(id) {
+  if (!confirm(`Excluir permanentemente o pedido #${id}? Essa ação não pode ser desfeita.`)) return;
+  // Send notification message BEFORE removing so client's chat gets it
+  addMsg(id, { from:'loja', text:`🗑️ Seu pedido #${id} foi excluído do sistema. Entre em contato se tiver dúvidas: (47) 9 9999-8888.`, ts:Date.now() });
+  // Trigger storage event for client page
+  localStorage.setItem('dbillys_msg_upd', id + '_' + Date.now());
+  const orders = getOrders().filter(o => o.id !== id);
+  localStorage.setItem('dbillys_orders', JSON.stringify(orders));
+  renderPedidos();
+  toast(`🗑️ Pedido #${id} excluído`);
+}
+
+function reabrirPedido(id) {
+  if (!confirm(`Reabrir o pedido #${id}?`)) return;
+  setOrderStatus(id, 'enviado');
+  addMsg(id, { from:'loja', text:`♻️ Boas notícias! Seu pedido #${id} foi reaberto. Estamos cuidando dele agora! 🍔`, ts:Date.now() });
+  localStorage.setItem('dbillys_msg_upd', id + '_' + Date.now());
+  filtroAtual = 'ativos';
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.querySelector('.filter-btn[data-filtro="ativos"]');
+  if (btn) btn.classList.add('active');
+  renderPedidos();
+  toast(`♻️ Pedido #${id} reaberto`);
+}
+
+function irChat(id) { goPanel('mensagens'); setTimeout(() => selecionarConv(id), 100); }
+
+// ═══════════════════════════════════════
+// CONFIG — DELIVERY + WAIT TIME + BAIRROS + AVALIAÇÃO
+// ═══════════════════════════════════════
+function salvarDelivery() {
+  const td = document.getElementById('cfgTD').value;
+  const tr = document.getElementById('cfgTR').value;
+  localStorage.setItem('dbillys_eta_delivery', td);
+  localStorage.setItem('dbillys_eta_retirada', tr);
+  toast('✅ Delivery salvo!');
+}
+
+function ajustarWait(delta) {
+  const inp = document.getElementById('cfgWaitTime');
+  const val = Math.min(120, Math.max(5, parseInt(inp.value || 25) + delta));
+  inp.value = val;
+  atualizarWaitPreview();
+}
+
+function atualizarWaitPreview() {
+  const val = document.getElementById('cfgWaitTime').value;
+  const prev = document.getElementById('waitPreview');
+  if (prev) prev.textContent = `Agora ~${val} min`;
+}
+
+function salvarWaitTime() {
+  const val = document.getElementById('cfgWaitTime').value;
+  localStorage.setItem('dbillys_wait_time', val);
+  atualizarWaitPreview();
+  toast(`✅ Tempo publicado: ~${val} min`);
+}
+
+function salvarBairros() {
+  const raw = document.getElementById('cfgBairros').value;
+  const bairros = raw.split('\n').map(b => b.trim()).filter(Boolean);
+  localStorage.setItem('dbillys_bairros', JSON.stringify(bairros));
+  toast(`✅ ${bairros.length} bairros salvos!`);
+}
+
+function salvarAvaliacao() {
+  const link = document.getElementById('cfgRatingLink').value.trim();
+  const msg  = document.getElementById('cfgRatingMsg').value.trim();
+  if (link) localStorage.setItem('dbillys_rating_link', link);
+  if (msg)  localStorage.setItem('dbillys_rating_msg', msg);
+  toast('✅ Configuração de avaliação salva!');
+}
+
+function carregarConfig() {
+  const wait = localStorage.getItem('dbillys_wait_time') || '25';
+  const wInp = document.getElementById('cfgWaitTime');
+  if (wInp) { wInp.value = wait; atualizarWaitPreview(); }
+
+  const bairrosRaw = localStorage.getItem('dbillys_bairros');
+  const bInp = document.getElementById('cfgBairros');
+  if (bInp && bairrosRaw) {
+    const bairros = JSON.parse(bairrosRaw);
+    bInp.value = bairros.join('\n');
+  }
+
+  const rLink = localStorage.getItem('dbillys_rating_link');
+  const rMsg  = localStorage.getItem('dbillys_rating_msg');
+  if (rLink) { const el = document.getElementById('cfgRatingLink'); if (el) el.value = rLink; }
+  if (rMsg)  { const el = document.getElementById('cfgRatingMsg');  if (el) el.value = rMsg; }
+
+  const td = localStorage.getItem('dbillys_eta_delivery');
+  const tr = localStorage.getItem('dbillys_eta_retirada');
+  if (td) { const el = document.getElementById('cfgTD'); if (el) el.value = td; }
+  if (tr) { const el = document.getElementById('cfgTR'); if (el) el.value = tr; }
+
+  // Listener ao vivo no campo de espera
+  const wEl = document.getElementById('cfgWaitTime');
+  if (wEl) wEl.addEventListener('input', atualizarWaitPreview);
+}
+
+function setPeriodo(p, btn) {
+  periodoAtual = p;
+  document.querySelectorAll('.periodo-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderFinanceiro();
+}
+
+function filtrarPorPeriodo(orders) {
+  const now = new Date();
+  return orders.filter(o => {
+    if (o.status === 'cancelado') return false;
+    const d = new Date(o.createdAt);
+    if (periodoAtual === 'hoje') return d.toDateString() === now.toDateString();
+    if (periodoAtual === 'semana') {
+      const startW = new Date(now); startW.setDate(now.getDate() - now.getDay());
+      return d >= startW;
+    }
+    if (periodoAtual === 'mes') return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+    return true; // total
+  });
+}
+
+function renderFinanceiro() {
+  const all = getOrders();
+  const orders = filtrarPorPeriodo(all);
+  const receita = orders.reduce((s,o) => s + o.total, 0);
+  const ticketMedio = orders.length ? receita / orders.length : 0;
+  // por pagamento
+  const porPag = {};
+  orders.forEach(o => { porPag[o.pagamento] = (porPag[o.pagamento] || 0) + o.total; });
+  // delivery vs retirada
+  const delivery = orders.filter(o => o.entrega === 'delivery');
+  const retirada = orders.filter(o => o.entrega === 'retirada');
+
+  document.getElementById('finGrid').innerHTML = `
+    <div class="fin-card c-green">
+      <h4><i class="fa-solid fa-arrow-trend-up"></i> Receita</h4>
+      <div class="fin-val">${fmt(receita)}</div>
+      <div class="fin-sub">${orders.length} pedido(s)</div>
+    </div>
+    <div class="fin-card c-orange">
+      <h4><i class="fa-solid fa-receipt"></i> Ticket Médio</h4>
+      <div class="fin-val">${fmt(ticketMedio)}</div>
+      <div class="fin-sub">por pedido</div>
+    </div>
+    <div class="fin-card c-purple">
+      <h4><i class="fa-solid fa-credit-card"></i> Por Pagamento</h4>
+      <div class="fin-list">
+        ${Object.entries(porPag).map(([k,v]) => `<div class="fin-row"><span class="fin-row-key">${PAGS[k]||k}</span><span class="fin-row-val">${fmt(v)}</span></div>`).join('') || '<div class="fin-row" style="justify-content:center;color:var(--muted);">Sem dados</div>'}
+      </div>
+    </div>
+    <div class="fin-card">
+      <h4><i class="fa-solid fa-motorcycle"></i> Delivery vs Retirada</h4>
+      <div class="fin-list">
+        <div class="fin-row"><span class="fin-row-key">🛵 Delivery (${delivery.length})</span><span class="fin-row-val">${fmt(delivery.reduce((s,o)=>s+o.total,0))}</span></div>
+        <div class="fin-row"><span class="fin-row-key">🏪 Retirada (${retirada.length})</span><span class="fin-row-val">${fmt(retirada.reduce((s,o)=>s+o.total,0))}</span></div>
+      </div>
+    </div>
+    <div class="fin-card" style="grid-column:span 2;">
+      <h4><i class="fa-solid fa-burger"></i> Itens Mais Vendidos</h4>
+      <div class="fin-list" id="topItens"></div>
+    </div>`;
+
+  // Top itens
+  const contagem = {};
+  orders.forEach(o => o.itens.forEach(i => { contagem[i.nome] = (contagem[i.nome] || 0) + i.qty; }));
+  const sorted = Object.entries(contagem).sort((a,b) => b[1]-a[1]).slice(0,8);
+  document.getElementById('topItens').innerHTML = sorted.length
+    ? sorted.map(([nome,qty]) => `<div class="fin-row"><span class="fin-row-key">${nome}</span><span class="fin-row-val">${qty}× vendido${qty>1?'s':''}</span></div>`).join('')
+    : '<div style="color:var(--muted);font-size:.82rem;padding:8px 0;">Sem dados no período</div>';
+
+  // Lista transações
+  document.getElementById('finOrdCount').textContent = `(${orders.length})`;
+  document.getElementById('finList').innerHTML = orders.length
+    ? orders.slice(0,30).map(o => `
+        <div class="fin-row">
+          <span class="fin-row-key">#${o.id} · ${o.nome} · ${ddmm(o.createdAt)} ${hhmm(o.createdAt)}</span>
+          <span class="fin-row-val" style="color:var(--green);">${fmt(o.total)}</span>
+        </div>`).join('')
+    : '<div style="color:var(--muted);font-size:.82rem;padding:8px 0;">Sem pedidos no período selecionado</div>';
+}
+
+// ═══════════════════════════════════════
+// CLIENTES
+// ═══════════════════════════════════════
+function renderClientes() {
+  const customers = getClientes();
+  const orders = getOrders();
+  document.getElementById('custCount').textContent = `(${customers.length})`;
+  if (customers.length === 0) {
+    document.getElementById('custGrid').innerHTML = `<div class="no-data"><div class="ico">👥</div><p>Nenhum cliente ainda</p><span style="font-size:.8rem;">Clientes que informam WhatsApp aparecem aqui</span></div>`;
+    return;
+  }
+  document.getElementById('custGrid').innerHTML = customers.map(c => {
+    const ords = orders.filter(o => o.telefone === c.phone || o.nome === c.name);
+    const total = ords.filter(o => o.status !== 'cancelado').reduce((s,o) => s + o.total, 0);
+    return `<div class="cust-card">
+      <div class="cust-av">🦈</div>
+      <div class="cust-info">
+        <div class="cust-name">${c.name}</div>
+        <div class="cust-meta">${c.phone || 'Sem telefone'}</div>
+      </div>
+      <div class="cust-right">
+        <div class="cust-total">${fmt(total)}</div>
+        <div class="cust-pedidos">${ords.length} pedido(s)</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════
+// CARDÁPIO EDITOR
+// ═══════════════════════════════════════
+const MENU = {
+  '🔥 Burguer Defumado': [
+    {id:1,n:'Imperador',p:59,f:'img/imperador.jpg'},{id:2,n:'Billy Gouda',p:55,f:'img/billy-gouda.jpg'},
+    {id:3,n:'Billy Havaí',p:52,f:'img/billy-havai.jpg'},{id:4,n:'Billy Catupiry Bacon',p:53,f:'img/billy-catupiry-bacon.jpg'},
+    {id:5,n:'Billy Tasty',p:52,f:'img/billy-tasty.jpg'},{id:6,n:"Billy da Casa",p:53,f:'img/billy-da-casa.jpg'},
+    {id:7,n:'Billy Double Gorgon',p:57,f:'img/billy-double-gorgon.jpg'},{id:8,n:'Billy Burguer Duplo',p:50,f:'img/billy-burguer-duplo.jpg'},
+    {id:9,n:'Billy Bacon Caramelizado',p:42,f:'img/billy-bacon-caramelizado.jpg'},{id:10,n:'Billy Bacon com Picles',p:40,f:'img/billy-bacon-com-picles.jpg'},
+    {id:11,n:'Billy Salad',p:40,f:'img/billy-salad.jpg'},{id:12,n:'Billy Burguer Simples',p:37,f:'img/billy-burguer-simples.jpg'}
+  ],
+  '💥 Burguer Smash': [
+    {id:20,n:'Triplo Smash Egg',p:53,f:'img/triplo-smash-egg.jpg'},{id:21,n:'Triplo Smash Bacon',p:52,f:'img/triplo-smash-bacon.jpg'},
+    {id:22,n:'Triplo Smash Salad',p:51,f:'img/triplo-smash-salad.jpg'},{id:23,n:'Smash Gouda',p:47,f:'img/smash-gouda.jpg'},
+    {id:24,n:'Smash Bacon',p:39,f:'img/smash-bacon.jpg'},{id:25,n:'Smash Salad',p:39,f:'img/smash-salad.jpg'},
+    {id:26,n:'Smash Kids',p:25,f:'img/smash-kids.jpg'}
+  ],
+  '🍗 Burguer de Frango': [
+    {id:30,n:'Chicken Salad',p:38,f:'img/chicken-salad.jpg'},{id:31,n:'Chicken Bacon Caramelizado',p:38,f:'img/chicken-bacon-caramelizado.jpg'},
+    {id:32,n:'Chicken Supremo',p:46,f:'img/chicken-supremo.jpg'}
+  ],
+  '🥗 Burguer Vegetariano': [
+    {id:40,n:'Billy Vegetarian Salad',p:37,f:'img/billy-vegetarian-salad.jpg'},{id:41,n:'Billy Vegetarian Onion',p:37,f:'img/billy-vegetarian-onion.jpg'}
+  ],
+  '🍟 Porções': [
+    {id:50,n:'Pulled Pork Grande',p:45,f:'img/porcao-grande-de-pulled-pork.jpg'},{id:51,n:'Batata com Parmesão',p:45,f:'img/porcao-grande-de-batata-com-parmesao.jpg'},
+    {id:52,n:'Batata Cheddar & Bacon',p:37,f:'img/porcao-grande-de-batata-cheddar--bacon.jpg'},{id:53,n:'Nuggets',p:30,f:'img/porcao-de-nuggets.jpg'},
+    {id:54,n:'Queijo Gouda Pequeno',p:24,f:'img/porcao-pequena-de-queijo-gouda.jpg'},{id:55,n:'Batata Palito',p:17,f:'img/porcao-de-batata-palito.jpg'},
+    {id:56,n:'Cebola Onion',p:17,f:'img/porcao-de-cebola-onion.jpg'}
+  ],
+  '🥤 Bebidas': [
+    {id:70,n:'Água Mineral',p:5,f:'img/bebida-agua.svg'},{id:71,n:'Suco Del Valle',p:6,f:'img/bebida-suco.svg'},
+    {id:72,n:'Refri 350ml',p:7,f:'img/bebida-refri.svg'},{id:73,n:'Coca-Cola 2L',p:15,f:'img/bebida-coca2l.svg'},
+    {id:74,n:'Coca-Cola Zero 2L',p:15,f:'img/bebida-coca-zero2l.svg'},{id:75,n:'BC Pils 350ml',p:12,f:'img/bebida-cerveja.svg'},
+    {id:77,n:'BS Premium Lager 350ml',p:14,f:'img/bebida-cerveja.svg'},{id:79,n:'Juicy IPA 350ml',p:19,f:'img/bebida-cerveja.svg'}
+  ]
+};
+let pmTarget = null;
+
+function renderCardapio() {
+  const prices = getPrices();
+  const disabled = getDisabled();
+  const fmtp = v => v.toFixed(2).replace('.', ',');
+  let html = '';
+  for (const [cat, items] of Object.entries(MENU)) {
+    html += `<div class="menu-sec-hdr">${cat}</div><div class="menu-items">`;
+    items.forEach(item => {
+      const p = prices[item.id] !== undefined ? prices[item.id] : item.p;
+      const off = disabled[item.id] || false;
+      html += `<div class="menu-row">
+        <img src="${item.f}" alt="${item.n}" class="menu-img" onerror="this.src='img/imperador.jpg'">
+        <div class="menu-info">
+          <div class="menu-nome">${item.n}</div>
+          <div class="menu-price" id="plbl-${item.id}">R$ ${fmtp(p)}</div>
+        </div>
+        <div class="menu-acts">
+          <button class="btn-edit-p" onclick="openPM(${item.id},'${item.n}',${p})"><i class="fa-solid fa-pen"></i> Preço</button>
+          <button class="btn-tog ${off?'off':'on'}" id="tog-${item.id}" onclick="togItem(${item.id})">${off?'Pausado':'Ativo'}</button>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+  }
+  document.getElementById('cardapioEd').innerHTML = html;
+}
+
+function openPM(id, nome, price) {
+  pmTarget = id;
+  document.getElementById('priceTitle').textContent = 'Editar preço: ' + nome;
+  document.getElementById('priceInput').value = price;
+  document.getElementById('priceOv').classList.add('open');
+  setTimeout(() => document.getElementById('priceInput').focus(), 80);
+}
+function closePM() { document.getElementById('priceOv').classList.remove('open'); pmTarget = null; }
+function savePM() {
+  if (!pmTarget) return;
+  const v = parseFloat(document.getElementById('priceInput').value);
+  if (isNaN(v) || v < 0) { toast('⚠️ Preço inválido'); return; }
+  const pr = getPrices(); pr[pmTarget] = v;
+  localStorage.setItem('dbillys_prices', JSON.stringify(pr));
+  const lbl = document.getElementById('plbl-' + pmTarget);
+  if (lbl) lbl.textContent = 'R$ ' + v.toFixed(2).replace('.', ',');
+  closePM(); toast('✅ Preço atualizado!');
+}
+function togItem(id) {
+  const d = getDisabled(); d[id] = !d[id];
+  localStorage.setItem('dbillys_disabled', JSON.stringify(d));
+  const btn = document.getElementById('tog-' + id);
+  if (btn) { btn.className = 'btn-tog ' + (d[id]?'off':'on'); btn.textContent = d[id]?'Pausado':'Ativo'; }
+  toast(d[id] ? '⏸ Item pausado' : '✅ Item ativo');
+}
+
+// ═══════════════════════════════════════
+// MENSAGENS
+// ═══════════════════════════════════════
+let convAtiva = null;
+
+function renderConvs() {
+  const orders = getOrders();
+  let unreadTotal = 0;
+  document.getElementById('convList').innerHTML = orders.slice(0,50).map(o => {
+    const msgs = getMsgs(o.id);
+    const last = msgs[msgs.length-1];
+    const unread = msgs.filter(m => m.from === 'cliente' && !m.read).length;
+    unreadTotal += unread;
+    return `<div class="conv-item ${convAtiva===o.id?'active':''}" onclick="selecionarConv('${o.id}')">
+      <div class="conv-top">
+        <span class="conv-name">${o.nome} · #${o.id}</span>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <span class="conv-time">${last?hhmm(last.ts):''}</span>
+          ${unread>0?`<span class="conv-unread">${unread}</span>`:''}
+        </div>
+      </div>
+      <div class="conv-prev">${last?last.text.substring(0,48):'Sem mensagens'}</div>
+    </div>`;
+  }).join('') || '<div style="padding:20px;text-align:center;color:var(--muted);font-size:.8rem;">Nenhuma conversa</div>';
+  const nb = document.getElementById('nbMsgs');
+  nb.style.display = unreadTotal > 0 ? 'inline' : 'none';
+  nb.textContent = unreadTotal;
+}
+
+function selecionarConv(id) {
+  convAtiva = id;
+  renderConvs();
+  const o = getOrders().find(x => x.id === id);
+  // Marcar como lido
+  const msgs = getMsgs(id).map(m => ({...m, read:true}));
+  localStorage.setItem('dbillys_msg_' + id, JSON.stringify(msgs));
+
+  document.getElementById('chatArea').innerHTML = `
+    <div class="chat-area-hdr">
+      <i class="fa-solid fa-user-circle" style="font-size:1.4rem;color:var(--orange);flex-shrink:0;"></i>
+      <div>
+        <div class="chat-area-name">${o?o.nome:id} ${o&&o.telefone?'· '+o.telefone:''}</div>
+        <div class="chat-area-sub">#${id} · ${o?SLBL[o.status]:''} · ${o?fmt(o.total):''}</div>
+      </div>
+    </div>
+    <div class="chat-area-body" id="admBody">
+      ${msgs.map(m=>`<div class="amsg ${m.from}">${m.text}<div class="amsg-time">${hhmm(m.ts)}</div></div>`).join('')}
+    </div>
+    <div class="chat-area-ftr">
+      <input type="text" class="adm-inp" id="admInp" placeholder="Mensagem para ${o?o.nome:'cliente'}..." onkeydown="if(event.key==='Enter')enviarAdm()">
+      <button class="btn-send" onclick="enviarAdm()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>`;
+  const body = document.getElementById('admBody');
+  if (body) body.scrollTop = body.scrollHeight;
+}
+
+function enviarAdm() {
+  if (!convAtiva) return;
+  const inp = document.getElementById('admInp');
+  if (!inp || !inp.value.trim()) return;
+  addMsg(convAtiva, { from:'loja', text:inp.value.trim(), ts:Date.now(), read:true });
+  inp.value = '';
+  selecionarConv(convAtiva);
+}
+
+// ═══════════════════════════════════════
+// AVALIAÇÕES
+// ═══════════════════════════════════════
+let filtroAvalAtual = 'todas';
+
+function getFeedbacks() { return JSON.parse(localStorage.getItem('dbillys_feedbacks') || '[]'); }
+
+function filtrarAval(f, btn) {
+  filtroAvalAtual = f;
+  document.querySelectorAll('.filter-btn[data-aval]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAvaliacoes();
+}
+
+function renderAvaliacoes() {
+  const all = getFeedbacks().sort((a,b) => b.ts - a.ts);
+  const orders = getOrders();
+
+  // Stats
+  const media = all.length ? (all.reduce((s,f) => s+f.rating,0)/all.length) : 0;
+  const dist = [5,4,3,2,1].map(s => ({ s, n: all.filter(f=>f.rating===s).length }));
+  document.getElementById('avalStats').innerHTML = `
+    <div class="stat-card c-orange">
+      <div class="stat-lbl">Nota Média</div>
+      <div class="aval-media-big">${all.length ? media.toFixed(1) : '—'}</div>
+      <div class="stat-sub">${'⭐'.repeat(Math.round(media))} · ${all.length} avaliações</div>
+    </div>
+    <div class="stat-card" style="grid-column:span 3;">
+      <div class="stat-lbl">Distribuição</div>
+      <div style="margin-top:8px;">
+        ${dist.map(d => `
+          <div class="aval-barra">
+            <span style="width:18px;text-align:right;color:var(--muted);">${d.s}⭐</span>
+            <div class="aval-barra-track"><div class="aval-barra-fill" style="width:${all.length?Math.round(d.n/all.length*100):0}%"></div></div>
+            <span style="width:24px;color:var(--muted);">${d.n}</span>
+          </div>`).join('')}
+      </div>
+    </div>`;
+
+  // Badge no nav
+  const novas = all.filter(f => !f.visto).length;
+  const nb = document.getElementById('nbAval');
+  nb.style.display = novas > 0 ? 'inline' : 'none';
+  nb.textContent = novas;
+
+  // Filtro
+  let lista = all;
+  if (filtroAvalAtual === '5') lista = all.filter(f => f.rating === 5);
+  else if (filtroAvalAtual === '4') lista = all.filter(f => f.rating === 4);
+  else if (filtroAvalAtual === '3') lista = all.filter(f => f.rating === 3);
+  else if (filtroAvalAtual === 'baixa') lista = all.filter(f => f.rating <= 2);
+
+  // Marcar como vistos
+  const allFbs = all.map(f => ({...f, visto:true}));
+  localStorage.setItem('dbillys_feedbacks', JSON.stringify(allFbs));
+
+  document.getElementById('avalCount').textContent = `(${lista.length})`;
+
+  if (!lista.length) {
+    document.getElementById('avalList').innerHTML = `<div class="no-data"><div class="ico">⭐</div><p>Nenhuma avaliação nessa categoria</p></div>`;
+    return;
+  }
+
+  document.getElementById('avalList').innerHTML = lista.map(f => {
+    const order = orders.find(o => o.id === f.orderId);
+    const stars = '⭐'.repeat(f.rating) + '☆'.repeat(5 - f.rating);
+    const cor = f.rating >= 4 ? 'var(--green)' : f.rating === 3 ? 'var(--yellow)' : 'var(--red)';
+    return `<div class="aval-card">
+      <div class="aval-head">
+        <div>
+          <div class="aval-stars" style="color:${cor};">${stars}</div>
+          <div class="aval-meta">${new Date(f.ts).toLocaleString('pt-BR')}</div>
+        </div>
+        ${order ? `<div class="aval-pedido">#${order.id} · ${order.nome} · ${fmt(order.total)}</div>` : `<div class="aval-meta">#${f.orderId||'—'}</div>`}
+      </div>
+      ${f.comentario ? `<div class="aval-txt">"${f.comentario}"</div>` : `<div style="font-size:.78rem;color:var(--muted);font-style:italic;">Sem comentário</div>`}
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════
+// EQUIPE
+// ═══════════════════════════════════════
+function getEquipe()  { return JSON.parse(localStorage.getItem('dbillys_equipe') || '[]'); }
+function saveEquipe(e){ localStorage.setItem('dbillys_equipe', JSON.stringify(e)); }
+
+const ROLE_PERMS = {
+  gerente:  { pedidos:true, cozinha:true, cardapio:true, financeiro:true, equipe:true, config:true },
+  cozinha:  { pedidos:true, cozinha:true, cardapio:false, financeiro:false, equipe:false, config:false },
+  garcom:   { pedidos:true, cozinha:false, cardapio:true, financeiro:false, equipe:false, config:false }
+};
+const ROLE_ICONS = { gerente:'👔', cozinha:'🍔', garcom:'🧾' };
+const ROLE_LABELS = { gerente:'Gerente', cozinha:'Cozinheiro', garcom:'Garçom' };
+const PERM_LABELS = { pedidos:'Pedidos', cozinha:'Cozinha', cardapio:'Cardápio', financeiro:'Financeiro', equipe:'Equipe', config:'Configs' };
+
+let roleAtual = null;
+let eqEditId = null;
+
+function selecionarRole(role) {
+  roleAtual = role;
+  document.querySelectorAll('.role-opt').forEach(el => {
+    el.className = 'role-opt';
+    if (el.id === 'ro-' + role) el.classList.add('sel-' + role);
+  });
+  const perms = ROLE_PERMS[role];
+  Object.keys(perms).forEach(k => {
+    const el = document.getElementById('perm-' + k);
+    if (el) el.checked = perms[k];
+  });
+}
+
+function abrirModalEquipe(id) {
+  eqEditId = id || null;
+  roleAtual = null;
+  document.getElementById('eqNome').value = '';
+  document.getElementById('eqUser').value = '';
+  document.getElementById('eqSenha').value = '';
+  document.querySelectorAll('.role-opt').forEach(el => el.className = 'role-opt');
+  document.querySelectorAll('.perm-checkboxes input').forEach(el => el.checked = false);
+
+  if (id) {
+    const m = getEquipe().find(x => x.id === id);
+    if (m) {
+      document.getElementById('eqNome').value = m.nome;
+      document.getElementById('eqUser').value = m.user;
+      document.getElementById('eqModalTitle').textContent = 'Editar Membro';
+      document.getElementById('eqSaveBtn').textContent = 'Atualizar';
+      selecionarRole(m.role);
+      Object.keys(m.perms || {}).forEach(k => {
+        const el = document.getElementById('perm-' + k);
+        if (el) el.checked = !!m.perms[k];
+      });
+    }
+  } else {
+    document.getElementById('eqModalTitle').textContent = 'Novo Membro';
+    document.getElementById('eqSaveBtn').textContent = 'Salvar';
+  }
+  document.getElementById('equipeOv').classList.add('open');
+  setTimeout(() => document.getElementById('eqNome').focus(), 80);
+}
+
+function fecharModalEquipe() {
+  document.getElementById('equipeOv').classList.remove('open');
+  eqEditId = null; roleAtual = null;
+}
+
+function salvarMembro() {
+  const nome = document.getElementById('eqNome').value.trim();
+  const user = document.getElementById('eqUser').value.trim().toLowerCase();
+  const senha = document.getElementById('eqSenha').value;
+  if (!nome) { toast('⚠️ Digite o nome'); return; }
+  if (!user) { toast('⚠️ Digite o usuário'); return; }
+  if (!roleAtual) { toast('⚠️ Selecione uma função'); return; }
+  if (!eqEditId && senha.length < 4) { toast('⚠️ Senha mínima 4 caracteres'); return; }
+
+  const perms = {};
+  ['pedidos','cozinha','cardapio','financeiro','equipe','config'].forEach(k => {
+    perms[k] = document.getElementById('perm-' + k).checked;
+  });
+
+  const equipe = getEquipe();
+  // Verificar usuário duplicado
+  const dup = equipe.find(m => m.user === user && m.id !== eqEditId);
+  if (dup) { toast('⚠️ Usuário já existe'); return; }
+
+  if (eqEditId) {
+    const i = equipe.findIndex(m => m.id === eqEditId);
+    if (i >= 0) {
+      equipe[i].nome = nome;
+      equipe[i].user = user;
+      equipe[i].role = roleAtual;
+      equipe[i].perms = perms;
+      if (senha.length >= 4) equipe[i].senha = senha;
+    }
+    toast('✅ Membro atualizado!');
+  } else {
+    equipe.push({ id: Date.now().toString(), nome, user, senha, role: roleAtual, perms, createdAt: Date.now() });
+    toast('✅ Membro adicionado!');
+  }
+  saveEquipe(equipe);
+  fecharModalEquipe();
+  renderEquipe();
+}
+
+function excluirMembro(id) {
+  if (!confirm('Remover este membro da equipe?')) return;
+  saveEquipe(getEquipe().filter(m => m.id !== id));
+  renderEquipe();
+  toast('🗑️ Membro removido');
+}
+
+function renderEquipe() {
+  const equipe = getEquipe();
+  document.getElementById('equipeCount').textContent = `(${equipe.length})`;
+  document.getElementById('cntGerente').textContent = equipe.filter(m=>m.role==='gerente').length;
+  document.getElementById('cntCozinha').textContent  = equipe.filter(m=>m.role==='cozinha').length;
+  document.getElementById('cntGarcom').textContent   = equipe.filter(m=>m.role==='garcom').length;
+
+  if (!equipe.length) {
+    document.getElementById('equipeList').innerHTML = `<div class="no-data"><div class="ico">👥</div><p>Nenhum membro cadastrado</p><span style="font-size:.8rem;">Clique em "Novo Membro" para adicionar</span></div>`;
+    return;
+  }
+
+  document.getElementById('equipeList').innerHTML = equipe.map(m => {
+    const permTags = Object.entries(m.perms||{}).filter(([,v])=>v).map(([k])=>`<span class="perm-tag">${PERM_LABELS[k]||k}</span>`).join('');
+    return `<div class="equipe-card">
+      <div class="equipe-av av-${m.role}">${ROLE_ICONS[m.role]||'👤'}</div>
+      <div class="equipe-info">
+        <div class="equipe-nome">${m.nome} <span class="equipe-role-badge rb-${m.role}">${ROLE_LABELS[m.role]||m.role}</span></div>
+        <div class="equipe-meta" style="margin-bottom:4px;">@${m.user} · desde ${new Date(m.createdAt).toLocaleDateString('pt-BR')}</div>
+        <div>${permTags}</div>
+      </div>
+      <div class="equipe-acts">
+        <button class="btn-act act-confirmar" onclick="abrirModalEquipe('${m.id}')"><i class="fa-solid fa-pen"></i></button>
+        <button class="btn-act act-cancel" onclick="excluirMembro('${m.id}')"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+function initDash() {
+  renderPedidos();
+  carregarConfig();
+
+  // Atualiza a cada 8s (era 20s — mais rápido para sincronizar com a cozinha)
+  setInterval(() => {
+    renderPedidos();
+    if (currentPanel === 'mensagens') renderConvs();
+    if (currentPanel === 'financeiro') renderFinanceiro();
+  }, 8000);
+
+  // Quando o usuário volta para a aba (ex: vinha da cozinha), força leitura fresca
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      renderPedidos();
+      if (currentPanel === 'financeiro') renderFinanceiro();
+      if (currentPanel === 'mensagens')  renderConvs();
+    }
+  });
+
+  // Mudanças de outras abas (cozinha avançando pedidos)
+  window.addEventListener('storage', e => {
+    if (e.key === 'dbillys_orders') {
+      renderPedidos();
+      if (currentPanel === 'financeiro') renderFinanceiro();
+    }
+    if (e.key === 'dbillys_msg_upd') renderConvs();
+  });
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closePM();
+  if (e.key === 'Enter' && document.getElementById('priceOv').classList.contains('open')) savePM();
+});
+</script>
+</body>
+</html>

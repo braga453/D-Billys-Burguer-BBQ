@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <radialGradient id="bg3" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1a0505"/>
+      <stop offset="100%" stop-color="#0a0202"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg3)"/>
+  <!-- lata -->
+  <rect x="168" y="70" width="64" height="110" rx="10" fill="#e53e3e" opacity="0.9"/>
+  <rect x="168" y="70" width="64" height="22" rx="10" fill="#c53030" opacity="0.95"/>
+  <rect x="168" y="158" width="64" height="22" rx="10" fill="#c53030" opacity="0.95"/>
+  <rect x="176" y="85" width="48" height="55" rx="3" fill="#fc8181" opacity="0.15"/>
+  <text x="200" y="118" text-anchor="middle" font-family="Arial" font-size="9" font-weight="bold" fill="#fff">REFRI</text>
+  <text x="200" y="130" text-anchor="middle" font-family="Arial" font-size="8" fill="#fff" opacity="0.8">350ml</text>
+  <!-- aba da lata -->
+  <rect x="193" y="65" width="14" height="8" rx="3" fill="#a0aec0" opacity="0.8"/>
+  <text x="200" y="255" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#fc8181">Refri 350ml</text>
+  <text x="200" y="275" text-anchor="middle" font-family="Arial" font-size="12" fill="#e53e3e">A partir de R$ 7,00</text>
+</svg>
